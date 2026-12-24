@@ -1,0 +1,26 @@
+---
+import '../styles/global.css';
+const obraz = Astro.site && new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/') + 'i-spl.webp', Astro.site);
+---
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aerium: nauka teorii lotniczej</title>
+<meta name="description" content="Interaktywna nauka teorii lotniczej po polsku: kurs SPL z symulatorami, hangar 3D, pytania ULC z wyjaśnieniami i egzamin próbny.">
+<meta property="og:title" content="Aerium: nauka teorii lotniczej"><meta property="og:description" content="Interaktywna nauka teorii lotniczej po polsku: kurs SPL z symulatorami, hangar 3D, pytania ULC z wyjaśnieniami i egzamin próbny."><meta property="og:type" content="website">
+{obraz && <meta property="og:image" content={obraz.href}>}
+<link rel="icon" href="ikona.svg" type="image/svg+xml">
+</head>
+<body>
+<slot />
+<script is:inline src="czesci.js"></script>
+<script is:inline src="dane.js"></script>
+<script is:inline src="symulatory.js"></script>
+<script is:inline src="lekcje.js"></script>
+<script is:inline src="sklep.js"></script>
+<script>import '../scripts/scena3d.js';</script>
+<script is:inline src="gra.js"></script>
+</body>
+</html>

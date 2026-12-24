@@ -1,0 +1,10 @@
+<style is:global>
+#top{position:absolute;inset:0 0 auto;z-index:5}#top.solid{position:static;background:linear-gradient(light-dark(#d9eefd,#0b2546),var(--bg))}#top.nite{color:#fff}
+#top .w{display:flex;align-items:center;gap:4px 28px;min-height:76px;flex-wrap:wrap;padding-block:10px}
+#top a{color:inherit;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+#top .logo{font-stretch:125%;font-weight:400;font-size:25px;margin-right:auto;gap:12px;letter-spacing:.01em}
+#top nav{display:flex;gap:4px 26px;overflow-x:auto;scrollbar-width:none}#top nav a{position:relative;flex:none;font-weight:500}#top nav a::after{content:"";position:absolute;left:0;bottom:7px;height:2px;width:0;background:var(--thread);transition:width .25s}#top nav a:hover::after,#top nav a[aria-current]::after{width:100%}
+@media(max-width:860px){#top nav{width:100%;gap:0 22px;mask:linear-gradient(90deg,#000 88%,transparent)}#top nav a{font-size:15px}#top nav a:last-child{margin-right:30px}}
+</style>
+<header id="top"><div class="w"><a class="logo" href="#start"><svg width="64" height="22" viewBox="0 0 64 22" aria-hidden="true"><path d="M31 11C31.1 7 31.3 3.6 31.5 1.7Q32 .5 32.5 1.7C32.7 3.6 32.9 7 33 11Z" fill="#e8352e"/><path d="M.9 2.6C2.2 6.8 3.4 8.4 6.6 9.1C13.4 10.6 21 11.3 26.6 11.2C28.9 11.1 29.6 9.4 32 9.4S35.1 11.1 37.4 11.2C43 11.3 50.6 10.6 57.4 9.1C60.6 8.4 61.8 6.8 63.1 2.6C63.2 7.9 61.8 10 58.2 10.9C51.5 12.5 44 13.3 38.4 13.5C35.8 13.7 35.2 17.9 32 17.9S28.2 13.7 25.6 13.5C20 13.3 12.5 12.5 5.8 10.9C2.2 10 .8 7.9 .9 2.6Z" fill="currentColor"/></svg>Aerium</a>
+<nav aria-label="Główna"><a href="#spl">Kurs SPL</a><a href="#hangar">Hangar</a><a href="#poradnik">Poradnik</a><a href="#lot">Lot</a><a href="#egzamin">Egzamin</a><a href="#dziennik">Dziennik</a></nav></div></header>
