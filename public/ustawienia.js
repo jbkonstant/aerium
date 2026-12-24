@@ -1,4 +1,5 @@
-// Ustawienia sprzedaży. Dopóki `link` jest pusty, cały kurs jest bezpłatny i nic nie jest zablokowane.
+// Ustawienia właściciela strony.
+// Sprzedaż. Dopóki `link` jest pusty, cały kurs jest bezpłatny i nic nie jest zablokowane.
 const SKLEP={
  cena:'99 zł',        // tekst ceny pokazywany kupującemu
  okres:'12 miesięcy, jednorazowo',
@@ -8,3 +9,10 @@ const SKLEP={
  kody:[]              // skróty SHA-256 kodów dostępu (wielkie litery), wydawanych po zakupie
 };
 // shortcut: kod sprawdza przeglądarka, więc zdeterminowana osoba go obejdzie; przy większej sprzedaży przenieś dostęp na serwer z kontami
+
+// Logowanie przez Supabase. Oba klucze są z założenia publiczne, dostępu pilnują reguły z pliku konta.sql.
+const KONTO={
+ url:'',              // Project URL
+ klucz:'',            // publishable (anon) key, nigdy service_role
+ dostawcy:[]          // np. ['google','facebook','apple']: tylko te, które włączysz w Supabase
+};

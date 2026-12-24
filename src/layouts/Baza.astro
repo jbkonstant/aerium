@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-const obraz = Astro.site && new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/') + 'i-spl.webp', Astro.site);
+const obraz = Astro.site && new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/') + 'szybowiec-bok.webp', Astro.site);
 ---
 <!DOCTYPE html>
 <html lang="pl">
@@ -15,12 +15,14 @@ const obraz = Astro.site && new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/'
 </head>
 <body>
 <slot />
+<script is:inline src="ikony.js"></script>
 <script is:inline src="czesci.js"></script>
 <script is:inline src="dane.js"></script>
 <script is:inline src="symulatory.js"></script>
 <script is:inline src="lekcje.js"></script>
-<script is:inline src="sklep.js"></script>
-<script>import '../scripts/scena3d.js';</script>
+<script is:inline src="poradnik.js"></script>
+<script is:inline src="ustawienia.js"></script>
+<script>import '../scripts/scena3d.js'; import '../scripts/konto.js';</script>
 <script is:inline src="gra.js"></script>
 </body>
 </html>

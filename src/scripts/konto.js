@@ -1,0 +1,30 @@
+// Logowanie przez Supabase. Biblioteka wczytuje się tylko wtedy, gdy w ustawienia.js są klucze.
+if (KONTO.url && KONTO.klucz) {
+  const { createClient } = await import('@supabase/supabase-js');
+  const sb = createClient(KONTO.url, KONTO.klucz, { auth: { flowType: 'pkce' } }); // PKCE wraca przez ?code=, więc nie psuje tras po #
+  const adres = location.origin + location.pathname;
+  const ok = ({ data, error }) => { if (error) throw error; return data; };
+  const konto = {
+    user: null,
+    login: provider => sb.auth.signInWithOAuth({ provider, options: { redirectTo: adres } }),
+    mail: email => sb.auth.signInWithOtp({ email, options: { emailRedirectTo: adres } }),
+    out: async () => { ok(await sb.auth.signOut()); konto.user = null; },
+  };
+  window.konto = konto;
+  let id = null;
+  const zglos = detail => dispatchEvent(new CustomEvent('konto', { detail }));
+  zglos();
+  sb.auth.onAuthStateChange((_, sesja) => {
+    const u = sesja?.user;
+    if ((u?.id ?? null) === id) return;
+    id = u?.id ?? null;
+    konto.user = u ? u.email || u.user_metadata?.name || 'Twoje konto' : null;
+    // setTimeout: biblioteka nie pozwala wołać bazy wewnątrz tego zdarzenia
+    setTimeout(() => zglos(u && {
+      id: u.id,
+      get: async () => ok(await sb.from('postepy').select('j').eq('user_id', u.id).maybeSingle())?.j ?? null,
+      set: async o => ok(await sb.from('postepy').upsert({ user_id: u.id, j: o.j, t: new Date().toISOString() })),
+      del: async () => ok(await sb.from('postepy').delete().eq('user_id', u.id)),
+    }));
+  });
+}

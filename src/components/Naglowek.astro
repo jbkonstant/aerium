@@ -1,10 +1,11 @@
 <style is:global>
-#top{position:absolute;inset:0 0 auto;z-index:5}#top.solid{position:static;background:linear-gradient(light-dark(#d9eefd,#0b2546),var(--bg))}#top.nite{color:#fff}
-#top .w{display:flex;align-items:center;gap:4px 28px;min-height:76px;flex-wrap:wrap;padding-block:10px}
-#top a{color:inherit;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
-#top .logo{font-stretch:125%;font-weight:400;font-size:25px;margin-right:auto;gap:12px;letter-spacing:.01em}
-#top nav{display:flex;gap:4px 26px;overflow-x:auto;scrollbar-width:none}#top nav a{position:relative;flex:none;font-weight:500}#top nav a::after{content:"";position:absolute;left:0;bottom:7px;height:2px;width:0;background:var(--thread);transition:width .25s}#top nav a:hover::after,#top nav a[aria-current]::after{width:100%}
-@media(max-width:860px){#top nav{width:100%;gap:0 22px;mask:linear-gradient(90deg,#000 88%,transparent)}#top nav a{font-size:15px}#top nav a:last-child{margin-right:30px}}
+#top{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 1px 0 #dbe8f2,0 10px 26px -18px #0a3a6a66}
+#top .w{display:flex;align-items:center;gap:4px 10px;min-height:72px;padding-block:8px}
+#top a{color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+#top .logo{font-stretch:125%;font-weight:420;font-size:25px;margin-right:auto;gap:14px;letter-spacing:.01em}
+#top nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}#top nav a{flex:none;padding:0 16px;border-radius:14px;font-weight:520;transition:background .2s}#top nav a:hover{background:var(--soft)}#top nav a[aria-current]{background:var(--soft);color:var(--blue)}
+@media(max-width:940px){#top .w{flex-wrap:wrap}#top nav{width:100%;margin-inline:-6px}#top nav a{padding:0 12px;font-size:16px}#top .logo{font-size:22px}}
+@media(max-width:600px){#top{position:static}#top nav{display:grid;grid-template-columns:repeat(3,1fr);margin:0;gap:2px}#top nav a{justify-content:center;padding:0 4px;min-height:42px}}
 </style>
-<header id="top"><div class="w"><a class="logo" href="#start"><svg width="64" height="22" viewBox="0 0 64 22" aria-hidden="true"><path d="M31 11C31.1 7 31.3 3.6 31.5 1.7Q32 .5 32.5 1.7C32.7 3.6 32.9 7 33 11Z" fill="#e8352e"/><path d="M.9 2.6C2.2 6.8 3.4 8.4 6.6 9.1C13.4 10.6 21 11.3 26.6 11.2C28.9 11.1 29.6 9.4 32 9.4S35.1 11.1 37.4 11.2C43 11.3 50.6 10.6 57.4 9.1C60.6 8.4 61.8 6.8 63.1 2.6C63.2 7.9 61.8 10 58.2 10.9C51.5 12.5 44 13.3 38.4 13.5C35.8 13.7 35.2 17.9 32 17.9S28.2 13.7 25.6 13.5C20 13.3 12.5 12.5 5.8 10.9C2.2 10 .8 7.9 .9 2.6Z" fill="currentColor"/></svg>Aerium</a>
-<nav aria-label="Główna"><a href="#spl">Kurs SPL</a><a href="#hangar">Hangar</a><a href="#poradnik">Poradnik</a><a href="#lot">Lot</a><a href="#egzamin">Egzamin</a><a href="#dziennik">Dziennik</a></nav></div></header>
+<header id="top"><div class="w"><a class="logo" href="#start"><svg width="118" height="24" viewBox="0 0 132 27" aria-hidden="true"><path d="M64.900 13C65.100 8 65.400 3.800 65.650 1.700Q66 .300 66.350 1.700C66.600 3.800 66.900 8 67.100 13Z" fill="#e8352e"/><path d="M1.600 2.200C2.900 7.900 5.200 10 10.500 11.100C26 14.100 44 15 57.500 14.600C61 14.400 62.600 11.700 66 11.700S71 14.400 74.500 14.600C88 15 106 14.100 121.500 11.100C126.800 10 129.100 7.900 130.400 2.200C130.300 8.900 127.900 11.500 122 12.700C107 15.700 89 16.800 75.500 17C71.800 17.100 70.200 22 66 22S60.200 17.100 56.500 17C43 16.800 25 15.700 10 12.700C4.100 11.500 1.700 8.900 1.600 2.200Z" fill="currentColor"/></svg>Aerium</a>
+<nav aria-label="Główna"><a href="#spl">Kurs SPL</a><a href="#pytania">Pytania</a><a href="#egzamin">Egzamin</a><a href="#poradnik">Poradnik</a><a href="#hangar">Hangar</a><a href="#dziennik">Moje postępy</a></nav></div></header>
