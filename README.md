@@ -17,7 +17,7 @@ npm run dev
 
 1. Utwórz repozytorium `aerium` i wyślij do niego te pliki (gałąź `main`).
 2. Settings, Pages, Source: wybierz **GitHub Actions**.
-3. Po kilku minutach strona działa pod adresem `https://jbkonstant.github.io/aerium/`.
+3. Po kilku minutach strona działa pod adresem `https://aerium.com.pl/`.
 
 ## Własna domena
 
@@ -40,7 +40,7 @@ Plik CNAME nie jest potrzebny, bo stronę buduje GitHub Actions.
 
 1. Załóż projekt na supabase.com (region w Unii Europejskiej).
 2. SQL Editor: wklej i uruchom `konta.sql`.
-3. Authentication, URL Configuration: w Site URL i Redirect URLs wpisz adres strony, na przykład `https://jbkonstant.github.io/aerium/`.
+3. Authentication, URL Configuration: w Site URL i Redirect URLs wpisz adres strony, czyli `https://aerium.com.pl/`.
 4. Authentication, Providers: włącz e-mail oraz wybrane serwisy (Google, Facebook, Apple). Każdy poprosi o identyfikator i klucz z panelu dewelopera danego serwisu.
 5. W `public/ustawienia.js` wpisz Project URL, klucz publishable i listę włączonych dostawców.
 
