@@ -10,6 +10,8 @@ const SUBS=[ // id, kod, nazwa, pytań i minut na egzaminie ULC
  ['zasady','080','Zasady lotu',24,60,'Kąt natarcia i przeciągnięcie'],
  ['lacznosc','090','Łączność',12,25,'Przeliteruj znak'],
 ].map(([id,k,t,xn,xm])=>({id,k,t,xn,xm}));
+// Kolejność modułów w kursie i zdanie, które łączy moduł z poprzednim
+const TOR=[['wiedza','Zaczynasz od samego szybowca: z czego jest zbudowany i jak się nim steruje.'],['zasady','Znasz już budowę szybowca. Teraz zobaczysz, dlaczego on lata.'],['osiagi','Wiesz, skąd bierze się siła nośna. Teraz policzysz, jak daleko na niej dolecisz.'],['meteo','Umiesz policzyć dolot. Pora poznać powietrze, które Cię unosi.'],['nawigacja','Rozumiesz pogodę. Teraz poprowadzisz przez nią trasę.'],['prawo','Trasa gotowa. Sprawdź, którędy wolno lecieć i kto komu ustępuje.'],['lacznosc','Znasz przestrzeń i służby. Teraz nauczysz się z nimi rozmawiać.'],['procedury','Umiesz lecieć i rozmawiać przez radio. Teraz przećwiczysz, co robić, gdy coś idzie nie tak.'],['czlowiek','Szybowiec, trasę i procedury masz za sobą. Zostaje najważniejszy element: Ty.']];
 
 const PH='https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak',GF='https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/glider_handbook',FA='https://www.faa.gov/regulations_policies/handbooks_manuals/aviation',SE='https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air',SB='https://www.easa.europa.eu/en/document-library/easy-access-rules/sailplane-rule-book-easy-access-rules',IC='https://www.icao.int';
 const pk=(n,t)=>['FAA, Pilot’s Handbook of Aeronautical Knowledge (8083-25C), rozdz. '+n+': '+t,PH],gf=(n,t)=>['FAA, Glider Flying Handbook (8083-13B), rozdz. '+n+': '+t,GF],se=t=>['EASA, SERA (rozp. 923/2012), '+t,SE],ic=(n,t)=>['ICAO, Załącznik '+n+': '+t,IC];
@@ -24,7 +26,7 @@ ICAO:['ICAO: konwencja chicagowska i załączniki',IC],ICAO2:ic(2,'przepisy ruch
 const SRCLIST=[['EASA, przepisy ruchu SERA','Wydanie z sierpnia 2025',SE],['EASA, Sailplane Rule Book','Part-SAO i Part-SFCL dla szybowców',SB],['FAA, Glider Flying Handbook','8083-13B, 2024',GF],['FAA, Pilot’s Handbook of Aeronautical Knowledge','8083-25C, 2023 z uzupełnieniem z 2025',PH],['FAA, Aviation Weather Handbook','8083-28B, kwiecień 2026',FA],['European Resuscitation Council','Wytyczne resuscytacji, 2025',SRC.ERC[1]],['ICAO','Załączniki 2, 10, 11, 12, 13 i 14',IC],['Prawo lotnicze i rozporządzenia UE','1178/2011, 376/2014, 996/2010',SRC.PL[1]]];
 
 const BRIEF={
-prawo:[['Pierwszeństwo','Na kursach zbieżnych ustępuje ten, kto ma drugiego po prawej. Na kursach przeciwnych obaj odchylają się w prawo.'],['Minimum VMC','Poniżej 3050 m potrzebujesz zwykle 5 km widzialności, od 3050 m w górę 8 km. Od chmur: 1500 m w poziomie i 300 m w pionie, a nisko w klasach F i G wystarczy lecieć poza chmurami.'],['Wysokość nad ziemią','Nad miastem i ludźmi 300 m nad najwyższą przeszkodą w promieniu 600 m. Gdzie indziej 150 m.']],
+prawo:[['Pierwszeństwo','Na kursach zbieżnych ustępuje ten, kto ma drugiego po prawej. Na kursach przeciwnych obaj odchylają się w prawo.'],['Minimum VMC','Poniżej 3050 m potrzebujesz zwykle 5 km widzialności, od 3050 m w górę 8 km. Od chmur: 1500 m w poziomie i 300 m w pionie, a nisko w klasach F i G wystarczy lecieć poza chmurami.'],['Licencja w liczbach','Pierwszy samodzielny lot od 14 lat, SPL od 16. W ostatnich 24 miesiącach potrzebujesz 5 godzin, 15 startów i 2 lotów z instruktorem.'],['Dowódca','Za lot odpowiadasz Ty, także gdy obok siedzi ktoś bardziej doświadczony. W niebezpieczeństwie wolno odstąpić od przepisu, ale trzeba to potem zgłosić.'],['Wysokość nad ziemią','Nad miastem i ludźmi 300 m nad najwyższą przeszkodą w promieniu 600 m. Gdzie indziej 150 m.']],
 wiedza:[['Dwa ciśnienia','Prędkościomierz potrzebuje całkowitego i statycznego. Wysokościomierzowi i wariometrowi wystarcza statyczne.'],['Barwy uchwytów','Niebieski to hamulce, żółty wyczep, zielony trymer, a czerwony awaryjne odrzucenie osłony.'],['Dźwigar niesie','Zginanie skrzydła przejmuje dźwigar. Pokrycie nadaje kształt i sztywność skrętną.']],
 osiagi:[['Dwie prędkości','Ekonomiczna daje najmniejsze opadanie, optymalna największy zasięg. Pod wiatr leć szybciej niż optymalna.'],['Wyważenie','Położenie środka ciężkości to suma momentów podzielona przez masę. Zbyt tylne jest groźniejsze niż zbyt przednie.'],['Doskonałość w praktyce','40 oznacza 40 km z 1000 m, ale tylko w spokojnym powietrzu. Do dolotu dolicz zapas.']],
 czlowiek:[['Niedotlenienie oszukuje','Pierwszy słabnie osąd, więc czujesz się świetnie. Włącz tlen i zniż lot, zanim zaczniesz się zastanawiać.'],['Ucho i zniżanie','Ból pojawia się głównie przy zniżaniu. Z katarem nie lataj.'],['Wierz przyrządom','Błędnik bez horyzontu kłamie po kilkunastu sekundach.']],
@@ -75,10 +77,14 @@ const TASKS=[
 // Działy: id, tytuł, wprowadzenie, numery wyjaśnień (wyjasnienia.json) należących do działu, numery zadań interaktywnych
 const R=(...a)=>a.flatMap(x=>Array.isArray(x)?Array.from({length:x[1]-x[0]+1},(_,i)=>x[0]+i):[x]);
 const DZ={
-prawo:[['ruch','Pierwszeństwo i ruch','Kto ustępuje, zależy od rodzaju statku i od tego, z której strony się spotykacie. Rozstrzygnij kolejne sytuacje nad lotniskiem.',R(158,159,160,162,168,171,172,[192,196],223,230),[21]],
-['przestrzen','Przestrzeń powietrzna i VMC','Przesuwaj szybowiec po przekroju przestrzeni. Zobaczysz, gdzie potrzebujesz zezwolenia i jaka widzialność obowiązuje.',R([173,180],142,228,[248,250]),[22,23]],
-['licencja','Licencja i badania','Przesuń wiek pilota i sprawdź, co wolno i jak długo ważne jest orzeczenie.',R([183,191],221,[224,227],247),[]],
-['urzedy','Kto za co odpowiada','Dopasuj zadanie do instytucji. To ulubiony temat pytań ULC.',R(155,181,182,197,220,229,252),[]]],
+prawo:[['ruch','Pierwszeństwo i ruch','Obróć kurs drugiego statku i zobacz, kto komu ustępuje i w którą stronę.',R(160,171,172,223,230),[21]],
+['dowodca','Dowódca i jego decyzje','Co wolno samemu, co za zgodą, a czego nie wolno nigdy? Rozstrzygnij jak dowódca.',R(158,159,162,[192,194],196),[]],
+['przestrzen','Przestrzeń powietrzna i VMC','Przesuwaj szybowiec po przekroju przestrzeni. Zobaczysz, gdzie potrzebujesz zezwolenia i jaka widzialność obowiązuje.',R([173,177],180,142,250),[22,23]],
+['sluzby','Służby ruchu i informacja','Kontrola, FIS, alarm czy AIP? Wybierz, kto ci pomoże w danej chwili.',R(178,179,228,248,249),[]],
+['licencja','Licencja krok po kroku','Przesuń wiek pilota i sprawdź, co wolno i jak długo ważne jest orzeczenie.',R([186,191],221,[225,227]),[]],
+['badania','Badania i zdrowie','Lecieć, zapytać lekarza czy zostać na ziemi? Zdecyduj przed startem.',R([183,185],224,247),[]],
+['zdarzenia','Wypadek i pomoc','Widzisz wypadek albo sam masz kłopot. Wybierz pierwszy krok.',R(155,168,195,252),[]],
+['urzedy','Kto za co odpowiada','Dopasuj zadanie do instytucji. To ulubiony temat pytań ULC.',R(181,182,197,220,229),[]]],
 wiedza:[['budowa','Budowa płatowca','Prześwietl szybowiec i obejrzyj elementy, które niosą obciążenia. Model możesz obracać.',R(59,60,231),[]],
 ['stery','Stery i ich napęd','Poruszaj sterownicami i śledź ruch od drążka przez popychacze aż do steru.',R(56,61),[3]],
 ['klapy','Klapy, hamulce i podwozie','Wysuń hamulce, klapy i koło. Zobacz, co dzieje się w skrzydle i pod kadłubem.',R(57,58),[5]],

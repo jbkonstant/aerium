@@ -44,7 +44,7 @@ const PARTS=[
 [/^balast/,'Zbiornik balastowy','Woda przed dźwigarem. Zwiększa obciążenie powierzchni, więc ta sama doskonałość wypada przy większej prędkości.'],
 [/^popychacz_wys/,'Popychacz steru wysokości','Sztywny napęd od drążka do ogona. Po montażu robisz próbę sterów pod obciążeniem.'],[/^popychacz/,'Popychacze w skrzydle','Osobne dla lotek, klap i hamulców.'],[/^mikser/,'Mikser','Łączy ruch drążka i dźwigni klap, dzięki czemu lotki i klapy pracują razem.'],
 [/^linka/,'Linki steru kierunku','Napęd miękki: linki tylko ciągną, dlatego są dwie.'],[/^wywaz/,'Wyważenie masowe','Ciężarek przed osią obrotu steru. Zapobiega flatterowi.'],
-[/^skrzydlo/,'Skrzydło','Rozpiętość 20 m, powierzchnia 15,6 m², wydłużenie około 26. Laminatowe, przekładkowe.'],
+[/^skrzydlo/,'Skrzydło','Długie i smukłe, o dużym wydłużeniu, dlatego opór indukowany jest mały. Laminatowe, przekładkowe.'],
 [/^wregi/,'Wręgi','Trzymają przekrój kadłuba.'],[/^podluzn/,'Podłużnice','Usztywniają kadłub wzdłuż i razem z pokryciem niosą zginanie.'],
 [/^(golen|amortyz)/,'Goleń podwozia','Chowana. Amortyzator chroni kręgosłup przy twardym przyziemieniu.'],[/^(kolo|felga)$/,'Koło główne','Leży tuż za środkiem ciężkości przy dwóch osobach.'],[/^drzwi/,'Drzwi podwozia','Zamykają wnękę po schowaniu koła.'],[/^obrys/,'Wnęka podwozia','Po locie z pola usuń z niej trawę i błoto.'],
 [/^kolko_prz/,'Kółko przednie','Podpiera nos, gdy w kabinie siedzą dwie osoby.'],[/^kolko_tyl/,'Kółko ogonowe','Podpiera ogon na postoju.'],

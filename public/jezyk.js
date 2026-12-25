@@ -1,5 +1,5 @@
 // Języki. Treść źródłowa jest po polsku; dla innych języków słownik podmienia teksty w chwili, gdy trafiają na stronę.
-const JEZYKI={pl:'Polski',en:'English'};
+const JEZYKI={pl:['Polski','<path fill="#fff" d="M0 0h24v8H0z"/><path fill="#d4213d" d="M0 8h24v8H0z"/>'],en:['English','<path fill="#012169" d="M0 0h24v16H0z"/><path stroke="#fff" stroke-width="3.200" d="m0 0 24 16M24 0 0 16"/><path stroke="#c8102e" stroke-width="1.300" d="m0 0 24 16M24 0 0 16"/><path stroke="#fff" stroke-width="5.200" d="M12 0v16M0 8h24"/><path stroke="#c8102e" stroke-width="3" d="M12 0v16M0 8h24"/>']};
 const LANG=(()=>{let l;try{l=localStorage.getItem('aerium-jezyk')}catch{}return JEZYKI[l]?l:(navigator.languages||['pl']).some(x=>/^pl/i.test(x))?'pl':'en'})();
 document.documentElement.lang=LANG;
 const LC=LANG=='pl'?'pl-PL':'en-GB';
@@ -11,4 +11,4 @@ const slownik=LANG=='pl'?Promise.resolve():fetch(LANG+'.json').then(r=>{if(!r.ok
  const A=['aria-label','placeholder','title','alt'],zr=new WeakMap(),txt=n=>{if(zr.get(n)===n.data||/^(SCRIPT|STYLE)$/.test(n.parentNode?.nodeName))return;const t=T(n.data);zr.set(n,t);if(t!==n.data)n.data=t},
  el=e=>{if(e.nodeType==3)return txt(e);if(e.nodeType!=1)return;const w=document.createTreeWalker(e,5);for(let n=e;n;n=w.nextNode())n.nodeType==3?txt(n):at(n)},at=n=>{for(const a of A)if(n.hasAttribute(a)){const v=n.getAttribute(a),t=T(v);if(t!==v)n.setAttribute(a,t)}};
  el(document.body);document.title=T(document.title);new MutationObserver(M=>{for(const m of M)m.type=='characterData'?txt(m.target):m.type=='attributes'?at(m.target):m.addedNodes.forEach(el)}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:A})});
-document.addEventListener('DOMContentLoaded',()=>{const s=document.getElementById('jz');s.innerHTML=Object.entries(JEZYKI).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');s.value=LANG;s.onchange=()=>{try{localStorage.setItem('aerium-jezyk',s.value)}catch{}location.reload()}});
+document.addEventListener('DOMContentLoaded',()=>{const s=document.getElementById('jz');s.innerHTML=Object.entries(JEZYKI).map(([k,[n,f]])=>`<button type="button" value="${k}" lang="${k}" title="${n}" aria-label="${n}" aria-pressed="${k==LANG}"><svg viewBox="0 0 24 16" width="24" height="16" aria-hidden="true">${f}</svg>${k.toUpperCase()}</button>`).join('');s.onclick=e=>{const b=e.target.closest('button');if(!b||b.value==LANG)return;try{localStorage.setItem('aerium-jezyk',b.value)}catch{}location.reload()}});

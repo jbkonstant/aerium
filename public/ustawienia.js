@@ -4,7 +4,7 @@ const SKLEP={
  cena:'99 zł',        // tekst ceny pokazywany kupującemu
  okres:'12 miesięcy, jednorazowo',
  link:'',             // adres płatności, np. link płatności ze Stripe, Przelewy24 albo sklepu
- klub:'',             // adres formularza lub mailto: dla aeroklubów
+ klub:'https://github.com/jbkonstant/aerium/issues/new?title=Aeroklub', // adres formularza lub mailto: dla aeroklubów
  blad:'https://github.com/jbkonstant/aerium/issues/new?title=',             // adres zgłaszania błędów w pytaniach; numer pytania dokleja się na końcu
  kody:[]              // skróty SHA-256 kodów dostępu (wielkie litery), wydawanych po zakupie
 };
