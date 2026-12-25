@@ -11,6 +11,7 @@ zasady:'<path d="M5 18.500C7 14 12 12.500 17 13.500c4.500.9 8 2.800 11 5.300-6 .
 lacznosc:'<path d="M6 19v-3a10 10 0 0 1 20 0v3"/><rect x="4" y="17.500" width="5" height="8" rx="2.500"/><rect x="23" y="17.500" width="5" height="8" rx="2.500"/><path class="r" d="M25.500 25.500c0 2-2 3-5 3H18"/>',
 kurs:'<path d="M3 12.500 16 7l13 5.500L16 18Z"/><path d="M8.500 15v6.500c4 3 11 3 15 0V15"/><path class="r" d="M29 12.500v7"/>',
 pytania:'<rect x="6" y="4.500" width="20" height="23" rx="4"/><path d="M17.500 11.500H22M17.500 20H22"/><path class="r" d="m10 11.500 1.500 1.500 3-3"/><path d="m10 20 1.500 1.500 3-3"/>',
+akrobacja:'<path d="M3 26h13a9.5 9.5 0 1 0-9-6.5"/><path d="M16 26h13"/><path class="r" d="m25 22 4 4-4 4"/>',
 hangar:'<path d="M16 4 27 10v12l-11 6L5 22V10Z"/><path d="M5 10l11 6 11-6M16 16v12"/><path class="r" d="m16 4 11 6"/>',
 poradnik:'<path d="M16 8.500C13 6.300 9 5.800 4.500 6.500v18c4.500-.7 8.500-.2 11.500 2 3-2.200 7-2.700 11.500-2v-18C23 5.800 19 6.300 16 8.500Z"/><path class="r" d="M16 8.500v18"/>',
 egzamin:'<circle cx="16" cy="18" r="10"/><path d="M13 4h6M16 4v4M24.500 9.500 26 8"/><path class="r" d="M16 18l4-4.500"/>',

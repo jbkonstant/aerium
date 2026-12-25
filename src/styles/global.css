@@ -26,3 +26,4 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 [data-v]{animation:in3 .4s ease-out}@keyframes in3{from{opacity:0;transform:translateY(8px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.t3{transform:none!important}}
 @media(max-width:600px){body{font-size:17px}}
+@media(max-width:560px){.tb .tabs a{padding-left:11px;padding-right:11px;font-size:15px}}
