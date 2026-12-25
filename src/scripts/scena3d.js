@@ -28,25 +28,31 @@ class Stage{
  sky({H=1500,v=45,top='#0b4fb4',hor='#cfe6f8',cl=1}={}){if(this.bk){this.bg=Object.assign(this.bk,{H,v});return this}const sc=new T.Scene(),cam=new T.PerspectiveCamera(30,1,1,60000),tl=new T.TextureLoader(),U={a:{value:new T.Color(top)},b:{value:new T.Color(hor)}};
   const dome=new T.Mesh(new T.SphereGeometry(50000,32,24),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:U,vertexShader:'varying vec3 p;void main(){p=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform vec3 a,b;varying vec3 p;void main(){float h=max(normalize(p).y,0.);vec3 c=mix(b,a,1.-exp(-h*4.2));c=mix(c,b*vec3(1.,1.,.98),exp(-h*22.)*.6);float s=max(dot(normalize(p),normalize(vec3(.34,.81,.47))),0.);c+=vec3(1.,.95,.85)*(pow(s,900.)*2.+pow(s,24.)*.16);gl_FragColor=vec4(c,1.);\n#include <colorspace_fragment>\n}'}));
   // Teren: mapa barw, wzgórza, cienie chmur i mgiełka gęstniejąca z odległością. Ostrzejsza mapa wczytuje się później i tylko na szybkim komputerze
-  const rep=(f,ok)=>{const t=tl.load(f,ok);t.wrapS=t.wrapT=T.RepeatWrapping;t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t},gu={m:{value:null},off:{value:0},hor:{value:new T.Color(hor)}};
+  const rep=(f,ok)=>{const t=tl.load(f,ok);t.wrapS=t.wrapT=T.RepeatWrapping;t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t},gu={m:{value:null},off:{value:0},dal:{value:0},hor:{value:new T.Color(hor)}};
   gu.m.value=rep('teren.jpg',()=>{g.visible=true;if(this.still)this.frame(0)});this.ostro=()=>{const t=rep('teren4.webp',()=>{gu.m.value=t})};
   const HILL='float hill(vec2 p){p*=6.2832/6000.;return 38.*sin(p.x+1.3*sin(p.y))+30.*sin(p.y*2.+p.x)+17.*sin(p.x*3.-p.y*2.+1.);}';
   const g=new T.Mesh(new T.PlaneGeometry(110000,110000,110,110),new T.ShaderMaterial({uniforms:gu,toneMapped:false,vertexShader:`uniform float off;varying vec3 P;${HILL}void main(){vec4 q=modelMatrix*vec4(position,1.);q.y+=hill(vec2(q.x+off,q.z));P=q.xyz;gl_Position=projectionMatrix*viewMatrix*q;}`,
-   fragmentShader:`uniform sampler2D m;uniform float off;uniform vec3 hor;varying vec3 P;${HILL}
+   fragmentShader:`uniform sampler2D m;uniform float off,dal;uniform vec3 hor;varying vec3 P;${HILL}
 float h1(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+1.),f.x),f.y);}
+// Jezioro co 18 km trasy, na zmianę po obu stronach; wynik < 0 to woda
+float jez(vec2 w){float k=floor(w.x/18000.),s=mod(k,3.);vec2 c=vec2(k*18000.+6500.,s<.5?-2300.:s<1.5?2100.:-4200.),p=w-c;float a=s<.5?-.35:s<1.5?.5:-.1;p=mat2(cos(a),-sin(a),sin(a),cos(a))*p;p.y+=330.*sin(p.x/900.);p/=s<.5?vec2(2500.,720.):s<1.5?vec2(1900.,640.):vec2(2900.,950.);return length(p)-1.+.34*(vn(w/620.)-.5)+.12*(vn(w/170.)-.5);}
 void main(){vec2 q=vec2(P.x+off,P.z);vec3 V=P-cameraPosition;float d=length(V);V/=d;vec2 dx=dFdx(q)/6000.,dy=dFdy(q)/6000.;dx.y=-dx.y;dy.y=-dy.y;vec2 uv=vec2(q.x,-q.y)/6000.;
 vec3 c=textureGrad(m,uv,dx,dy).rgb;float n=vn(q/2900.),k=vn(q/780.+7.)*.6+vn(q/310.)*.4;
 c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,.90+.30*n)*mix(vec3(1.10,1.0,.86),vec3(.92,1.02,1.0),vn(q/5300.+3.));
 float s1=vn(q/1900.+vec2(4.,9.)),s2=vn(q/640.),cs=smoothstep(.58,.72,s1*.72+s2*.28);
 vec2 e=vec2(60.,0.);vec3 N=normalize(vec3(hill(q-e)-hill(q+e),120.,hill(q-e.yx)-hill(q+e.yx)));float li=dot(N,vec3(.34,.81,.47))/.81;
 c*=mix(1.,.93+.16*k,.8)*mix(.5,1.,li)*1.16;c=mix(c,c*vec3(.44,.50,.62),cs);
+float j=jez(vec2(P.x+dal,P.z));if(j<.05){float fr=.10+.90*pow(1.-clamp(-V.y,0.,1.),3.2);vec3 wo=mix(vec3(.012,.115,.20),vec3(.05,.30,.32),smoothstep(-.22,0.,j));wo=mix(wo,mix(hor,vec3(.16,.40,.74),.45)*(.96+.06*vn(q/45.)),fr*.72);c=mix(c,vec3(.30,.29,.20),smoothstep(.05,.02,j)*.6);c=mix(c,wo,smoothstep(.012,0.,j));}
 vec3 f=1.-exp(-d*vec3(.000028,.000034,.000045));f=mix(f,vec3(1.),smoothstep(26000.,50000.,d));c=mix(c,hor*vec3(.88,.95,1.),f);c=mix(c,hor,smoothstep(16000.,46000.,d));gl_FragColor=vec4(c,1.);
 #include <colorspace_fragment>
-}`}));g.rotation.x=-Math.PI/2;g.visible=false;g.frustumCulled=false;sc.fog=new T.FogExp2(hor,.000052);sc.add(dome,g);dome.material.fog=false;
+}`}));g.rotation.x=-Math.PI/2;g.visible=false;g.frustumCulled=false;sc.fog=new T.FogExp2(hor,.000052);sc.add(dome,g);const al=this.alpy();sc.add(al);dome.material.fog=false;
   const tx=[0,1,0,2,1].map(i=>{const t=tl.load(`chmura${i}.webp`,()=>{for(const m of c)if(m.material.map==t)m.visible=true;if(this.still)this.frame(0)});t.colorSpace=T.SRGBColorSpace;return t}),c=[];for(let i=0;i<34*cl;i++){const far=i>=18,k=i%5,m=new T.Sprite(new T.SpriteMaterial({map:tx[k],transparent:true,depthWrite:false,toneMapped:false,fog:true,rotation:0})),w=(far?1500:1000)+(i*7%5)*330;m.scale.set(w*(i*13%7>3?-1:1),w*(k==3?.89:.516),1);m.center.set(.5,.08);m.visible=false;const side=i%2?1:-1;m.userData={x:i*(far?2917:1231)%32000,y:-(i%3)*50+40,z:side*(far?700+(i*3671%15000):1700+(i*937%5200))};c.push(m);sc.add(m)}
-  this.bg=this.bk={sc,cam,dome,g,cl:c,H,v,x:0,op:.96,U,gu};return this}
- tint(top,hor,op=.96){const b=this.bg;b.U.a.value.set(top);b.U.b.value.set(hor);b.sc.fog.color.set(hor);b.gu.hor.value.set(hor);b.op=op;return this}
+  this.bg=this.bk={al,sc,cam,dome,g,cl:c,H,v,x:0,op:.96,U,gu};return this}
+ // Alpy na horyzoncie: policzona wcześniej panorama 130° na walcu, rysowana po ziemi, a przed chmurami; środek 28° w lewo od kursu
+ alpy(){const g=new T.PlaneGeometry(1,1,72,1),p=g.attributes.position,R=40000;for(let i=0;i<p.count;i++){const a=(p.getX(i)*130-28)*D,e=(p.getY(i)>0?11.6:-6.2)*D;p.setXYZ(i,R*Math.cos(a),R*Math.tan(e),R*Math.sin(a))}
+  const m=new T.Mesh(g,new T.MeshBasicMaterial({transparent:true,depthTest:false,depthWrite:false,fog:false,toneMapped:false,side:T.DoubleSide}));m.renderOrder=-5;m.frustumCulled=false;m.visible=false;new T.TextureLoader().load('alpy.webp',t=>{t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;m.material.map=t;m.material.needsUpdate=true;m.visible=true;if(this.still)this.frame(0)});return m}
+ tint(top,hor,op=.96){const b=this.bg;{const c=b.al.material.color.set(hor),w=new T.Color('#cfe6f8');c.setRGB(c.r/w.r,c.g/w.g,c.b/w.b,T.LinearSRGBColorSpace)}b.U.a.value.set(top);b.U.b.value.set(hor);b.sc.fog.color.set(hor);b.gu.hor.value.set(hor);b.op=op;return this}
  // Nazwa elementu pod kursorem: scena rysowana w kolorach-numerach do bufora 1×1, więc uwzględnia ugięcie i prześwietlenie
  pickNow(){const p=this.pp;this.pp=null;if(!p||!this.ok||!this.names)return;const R=this.r;this.pt??=new T.WebGLRenderTarget(1,1);const L=Object.values(this.M),back=[],kids=[];
   L.forEach((o,i)=>{const u=o.userData;u.pm??=(()=>{const m=new T.MeshBasicMaterial({side:T.DoubleSide,toneMapped:false,color:new T.Color().setRGB(((i+1)&255)/255,((i+1)>>8)/255,0,T.LinearSRGBColorSpace)});m.onBeforeCompile=u.flex;return m})();back.push([o,o.material,o.visible]);if(!u.en||o.material.transparent&&o.material.opacity<.55)o.visible=false;o.material=u.pm;o.children.forEach(c=>{kids.push([c,c.visible]);c.visible=false})});
@@ -107,7 +113,7 @@ vec3 f=1.-exp(-d*vec3(.000028,.000034,.000045));f=mix(f,vec3(1.),smoothstep(2600
   const e=c.el*D,z=c.az*D,d=c.d*this.fit;this.pc.position.set(c.x+d*Math.cos(e)*Math.cos(z),c.y+d*Math.sin(e),c.z+d*Math.cos(e)*Math.sin(z));this.pc.lookAt(c.x,c.y,c.z);this.shift();
   if(this.fm)this.fm.uniforms.t.value=this.t;if(this.pp&&!((this.fc=(this.fc||0)+1)%3))this.pickNow();
   this.r.clear();if(this.bg){const b=this.bg,q=b.cam;q.fov=this.pc.fov;q.aspect=this.pc.aspect;q.updateProjectionMatrix();q.projectionMatrix.elements[8]=-this.ox;q.projectionMatrix.elements[9]=-this.oy;q.quaternion.copy(this.pc.quaternion);q.position.set(0,this.pc.position.y,0);b.dome.position.copy(q.position);
-   b.x+=(dt||0)*b.v;b.g.position.y=-b.H;b.gu.off.value=b.x%6000;for(const c of b.cl){const u=c.userData;let x=((u.x-b.x)%32000+32000)%32000-5000;c.position.set(x,u.y+(1500-b.H)*.75,u.z);c.material.opacity=b.op*Math.min(1,(x+5000)/900,(27000-x)/4000)}
+   b.x+=(dt||0)*b.v;b.g.position.y=-b.H;b.gu.off.value=b.x%6000;b.gu.dal.value=b.x%54000;b.al.position.y=q.position.y-40000*(Math.atan(b.H/21000)-Math.atan(1000/21000));for(const c of b.cl){const u=c.userData;let x=((u.x-b.x)%32000+32000)%32000-5000;c.position.set(x,u.y+(1500-b.H)*.75,u.z);c.material.opacity=b.op*Math.min(1,(x+5000)/900,(27000-x)/4000)}
    this.r.render(b.sc,q);this.r.clearDepth()}
   this.r.render(this.sc,this.pc);
   const v=V();[...this.L.children].forEach((x,i)=>{const l=this.lab[i];v.set(...l.p);if(!l.w)this.root.localToWorld(v);v.project(this.pc);const px=(v.x+1)/2*this.w,py=(1-v.y)/2*this.h;x.hidden=v.z>1;x.style.transform=`translate(${px}px,${py}px)`;const w=x.lastChild.offsetWidth,o=l.o||[26,-34];let ox=o[0]>0?Math.min(o[0],this.w-px-w-6):Math.max(o[0]-w,6-px);x.lastChild.style.transform=`translate(${ox}px,${o[1]-13}px)`;const ex=o[0]>0?ox:ox+w;x.firstChild.style.cssText=`width:${Math.hypot(ex,o[1])}px;transform:rotate(${Math.atan2(o[1],ex)}rad)`})}
