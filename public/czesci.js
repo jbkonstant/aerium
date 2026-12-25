@@ -27,7 +27,7 @@ const PARTS=[
 [/^dzwignie_kat/,'Dźwignie kątowe','Zmieniają kierunek ruchu popychaczy w skrzydle o 90°.'],
 [/^dzwignie_klap/,'Dźwignia klap','Położenia od S (szybko) po L (lądowanie). Dodatnie do krążenia i lądowania, ujemne do szybkiego lotu.'],[/^skala_klap/,'Skala klap','Pokazuje wybrane położenie: S, −2, −1, 0, +1, +2 i L.'],
 [/^dzwignie/,'Dźwignia hamulców aerodynamicznych','Niebieska, po lewej. Przed startem musi być zaryglowana, i to jest punkt listy kontrolnej.'],
-[/^dzwignia_pod/,'Dźwignia podwozia','Czarny uchwyt po prawej. Położenie wypuszczone sprawdzasz na pozycji z wiatrem.'],
+[/^dzwignia_pod/,'Dźwignia podwozia','Jasny uchwyt po prawej. Położenie wypuszczone sprawdzasz na pozycji z wiatrem.'],
 [/^trymer/,'Trymer','Zielona gałka. Zdejmuje siłę z drążka przy wybranej prędkości.'],[/^zolta/,'Zwalniacz liny','Żółta gałka. Zwalnia oba zaczepy. Ciągniesz do oporu i dwa razy.'],
 [/^zamek_osl/,'Zamek osłony','Czerwone dźwignie. Przed startem sprawdź, że są zamknięte i zaryglowane.'],[/^zwaln/,'Awaryjny zrzut osłony','Otwiera i odrzuca osłonę przed skokiem.'],
 [/^zawor/,'Zawór balastu','Otwiera zrzut wody ze skrzydeł. Wodę zrzucasz przed lądowaniem.'],[/^nawiew/,'Nawiewniki','Świeże powietrze chłodzi pilota i osusza osłonę.'],
