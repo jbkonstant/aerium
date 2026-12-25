@@ -8,6 +8,8 @@ if (KONTO.url && KONTO.klucz) {
     user: null,
     login: provider => sb.auth.signInWithOAuth({ provider, options: { redirectTo: adres } }),
     mail: email => sb.auth.signInWithOtp({ email, options: { emailRedirectTo: adres } }),
+    haslo: (email, password) => sb.auth.signInWithPassword({ email, password }),
+    nowe: (email, password) => sb.auth.signUp({ email, password, options: { emailRedirectTo: adres } }),
     out: async () => { ok(await sb.auth.signOut()); konto.user = null; },
   };
   window.konto = konto;

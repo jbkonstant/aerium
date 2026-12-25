@@ -113,7 +113,7 @@ zasady:[['profil','Siła nośna i profil','Dokładny opływ policzony dla profil
 ['zakret','Zakręt i przeciążenie','Przechyl szybowiec. Zobacz, jak rosną przeciążenie i prędkość przeciągnięcia.',R([9,12],32,49,244),[0]],
 ['korkociag','Autorotacja i korkociąg','Szybowiec już się kręci. Wyprowadź go we właściwej kolejności.',R([1,3],39),[1]],
 ['flatter','Flatter i granice prędkości','Rozpędzaj się i obserwuj skrzydła. Potem zdejmij wyważenie lotek.',R([6,8],44,48),[]]],
-lacznosc:[['alfabet','Alfabet i znaki','Przeliteruj znak na głos i sprawdź się.',R(201,208,211,214),[]],
+lacznosc:[['alfabet','Alfabet i znaki','Cały alfabet lotniczy z wymową i ćwiczeniem. Przeliteruj znak rejestracyjny i sprawdź się.',R(201,208,211,214),[]],
 ['fale','Fale i zasięg','Wznieś się i zobacz, jak rośnie zasięg radia ponad krzywizną Ziemi.',R(202,204,205),[25]],
 ['depesze','Depesze','Powtórzyć w całości czy tylko potwierdzić? Zdecyduj jak w kabinie.',R([198,200],203,206,207,209,210,212,213,[215,217]),[24,26]]]};
 for(const s in DZ)DZ[s]=DZ[s].map(([id,t,d,g,z])=>({id,t,d,g:new Set(g),z}));

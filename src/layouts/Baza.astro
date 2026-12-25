@@ -15,6 +15,7 @@ const obraz = Astro.site && new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/'
 </head>
 <body>
 <slot />
+<script is:inline src="jezyk.js"></script>
 <script is:inline src="ikony.js"></script>
 <script is:inline src="czesci.js"></script>
 <script is:inline src="dane.js"></script>

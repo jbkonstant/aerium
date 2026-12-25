@@ -12,7 +12,7 @@ const SKLEP={
 
 // Logowanie przez Supabase. Oba klucze są z założenia publiczne, dostępu pilnują reguły z pliku konta.sql.
 const KONTO={
- url:'',              // Project URL
- klucz:'',            // publishable (anon) key, nigdy service_role
+ url:'https://wjmgtxktrgcfcqtotuqi.supabase.co', // Project URL
+ klucz:'sb_publishable_-IsUUQqRWD8zHYcSbQOTzQ_4SesgFhQ', // publishable (anon) key, nigdy service_role
  dostawcy:[]          // np. ['google','facebook','apple']: tylko te, które włączysz w Supabase
 };
