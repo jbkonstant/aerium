@@ -7,9 +7,11 @@ if (KONTO.url && KONTO.klucz) {
   const konto = {
     user: null,
     login: provider => sb.auth.signInWithOAuth({ provider, options: { redirectTo: adres } }),
-    mail: email => sb.auth.signInWithOtp({ email, options: { emailRedirectTo: adres } }),
+    mail: email => sb.auth.signInWithOtp({ email, options: { emailRedirectTo: adres, shouldCreateUser: false } }), // link loguje tylko istniejące konta, bo nowe wymagają zgody na regulamin
     haslo: (email, password) => sb.auth.signInWithPassword({ email, password }),
-    nowe: (email, password) => sb.auth.signUp({ email, password, options: { emailRedirectTo: adres } }),
+    nowe: (email, password, regulamin) => sb.auth.signUp({ email, password, options: { emailRedirectTo: adres, data: { regulamin, zgoda_z: new Date().toISOString() } } }),
+    zgoda: null, // wersja regulaminu zaakceptowana przez użytkownika
+    zgodz: async regulamin => { ok(await sb.auth.updateUser({ data: { regulamin, zgoda_z: new Date().toISOString() } })); konto.zgoda = regulamin; },
     out: async () => { ok(await sb.auth.signOut()); konto.user = null; },
   };
   window.konto = konto;
@@ -18,6 +20,7 @@ if (KONTO.url && KONTO.klucz) {
   zglos();
   sb.auth.onAuthStateChange((_, sesja) => {
     const u = sesja?.user;
+    konto.zgoda = u?.user_metadata?.regulamin ?? null;
     if ((u?.id ?? null) === id) return;
     id = u?.id ?? null;
     konto.user = u ? u.email || u.user_metadata?.name || 'Twoje konto' : null;

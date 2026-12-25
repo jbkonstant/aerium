@@ -2,6 +2,10 @@
 
 Interaktywna nauka teorii lotniczej po polsku. Zbudowane w Astro, model 3D w Three.js.
 
+## Prawa autorskie
+
+Wszystkie prawa zastrzeżone. Publiczny kod nie oznacza zgody na jego użycie, kopiowanie ani publikację. Pytania ULC są materiałem urzędowym, a otwarte biblioteki mają własne licencje (public/licencje.txt).
+
 ## Uruchomienie na komputerze
 
 ```
