@@ -10,6 +10,9 @@ const SKLEP={
 };
 // shortcut: kod sprawdza przeglądarka, więc zdeterminowana osoba go obejdzie; przy większej sprzedaży przenieś dostęp na serwer z kontami
 
+// Konto, które widzi odnośnik do statystyk. Samych danych pilnuje baza (statystyki.sql).
+const WLASCICIEL='jkonstantynowicz@wp.pl';
+
 // Logowanie przez Supabase. Oba klucze są z założenia publiczne, dostępu pilnują reguły z pliku konta.sql.
 const KONTO={
  url:'https://wjmgtxktrgcfcqtotuqi.supabase.co', // Project URL

@@ -12,9 +12,21 @@ if (KONTO.url && KONTO.klucz) {
     nowe: (email, password, regulamin) => sb.auth.signUp({ email, password, options: { emailRedirectTo: adres, data: { regulamin, zgoda_z: new Date().toISOString() } } }),
     zgoda: null, // wersja regulaminu zaakceptowana przez użytkownika
     zgodz: async regulamin => { ok(await sb.auth.updateUser({ data: { regulamin, zgoda_z: new Date().toISOString() } })); konto.zgoda = regulamin; },
+    statystyki: async dni => ok(await sb.rpc('statystyki', { p_dni: dni })), // null dla każdego poza właścicielem
     out: async () => { ok(await sb.auth.signOut()); konto.user = null; },
   };
   window.konto = konto;
+  // Licznik odwiedzin: wysyła tylko nazwę otwartej strony, bez żadnego identyfikatora (zasady w statystyki.sql)
+  let ost;
+  const licz = () => {
+    const [v, ...r] = location.hash.slice(1).split('-');
+    const p = v == 'lista' ? 'spl' : /^[a-z]+$/.test(v) && document.querySelector(`[data-v="${v}"]`) ? [v, ...(/^(lot|hangar)$/.test(v) ? [] : r.slice(0, 2))].join('-') : 'start';
+    if (p == ost || p == 'statystyki' || navigator.webdriver) return;
+    ost = p;
+    sb.rpc('licz', { p }).then(() => {}, () => {});
+  };
+  licz();
+  addEventListener('hashchange', licz);
   let id = null;
   const zglos = detail => dispatchEvent(new CustomEvent('konto', { detail }));
   zglos();

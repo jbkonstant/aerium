@@ -39,7 +39,7 @@ Plik CNAME nie jest potrzebny, bo stronę buduje GitHub Actions.
 ## Logowanie
 
 1. Załóż projekt na supabase.com (region w Unii Europejskiej).
-2. SQL Editor: wklej i uruchom `konta.sql`.
+2. SQL Editor: wklej i uruchom `konta.sql`, a potem `statystyki.sql`.
 3. Authentication, URL Configuration: w Site URL i Redirect URLs wpisz adres strony, czyli `https://aerium.com.pl/`.
 4. Authentication, Providers: włącz e-mail oraz wybrane serwisy (Google, Facebook, Apple). Każdy poprosi o identyfikator i klucz z panelu dewelopera danego serwisu.
 5. W `public/ustawienia.js` wpisz Project URL, klucz publishable i listę włączonych dostawców.
