@@ -202,3 +202,8 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 """
+
+
+Obraz Ziemi / Earth imagery (ziemia-dzien.webp, ziemia-noc.webp)
+NASA Earth Observatory, Blue Marble i Black Marble. Materiał NASA, niechroniony prawem autorskim w USA. NASA nie popiera ani nie poleca tej strony.
+NASA Earth Observatory, Blue Marble and Black Marble. NASA material, not protected by copyright in the United States. NASA does not endorse this site.

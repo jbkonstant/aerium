@@ -2,7 +2,7 @@
 const PARTS=[
 [/^pilot1_/,'Pilot z przodu','Siedzi bliżej nosa, więc jego masa najmocniej przesuwa środek ciężkości do przodu. Lekki pilot może potrzebować balastu w nosie.'],
 [/^pilot2_/,'Pilot z tyłu','Siedzi blisko środka ciężkości. Jego masa prawie nie zmienia wyważenia, za to zwiększa masę startową. W szkoleniu to miejsce instruktora.'],
-[/^pasy/,'Pasy bezpieczeństwa','Taśmy barkowe i biodrowe z centralnym zamkiem. Najpierw dociągasz biodrowe, potem barkowe.'],
+[/^(pasy|luzne)/,'Pasy bezpieczeństwa','Taśmy barkowe i biodrowe z centralnym zamkiem. Najpierw dociągasz biodrowe, potem barkowe.'],
 [/^spadochron/,'Spadochron ratowniczy','Plecowy. Sprawdzasz datę przeglądu i zawleczki przed każdym dniem latania.'],
 [/^uchwyt_spad/,'Uchwyt spadochronu','Czerwony uchwyt po lewej stronie piersi. Ciągniesz go energicznie do końca, dopiero z dala od szybowca.'],
 [/^mikrofon/,'Mikrofon','Mówisz normalnym głosem, blisko ust, po naciśnięciu przycisku na drążku.'],

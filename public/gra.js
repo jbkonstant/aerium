@@ -140,7 +140,8 @@ function bank(id){const el=$('#py');if(!id){const w=due().length;el.innerHTML=`<
  const on=(s,k,e='onchange')=>$(s)[e]=v=>{bq[k]=k=='a'?v.target.checked:v.target.value;bq.p=0;list()};on('#bt','t','oninput');on('#bz','z');on('#bf','f');on('#ba','a');list()}
 
 /* ---- hangar ---- */
-const HV=[['Całość',{az:42,el:16,d:24,x:-1,y:.1,z:0},{}],['Kabina przednia',{az:176,el:30,d:2.1,x:1.62,y:.1,z:0},{canopy:1}],['Kabina tylna',{az:222,el:30,d:2.4,x:.75,y:.15,z:0},{canopy:1}],['Tablica',{az:180,el:13,d:.86,x:1.76,y:.07,z:0},{canopy:1},/^(pilot1_|zaglowek1|mikrofon1|pasy1|spadochron1|uchwyt_spadochronu1|fotel1|tablica2|[ij]*_?j_|ekran_j|wsk_j)/],['Dźwignie',{az:180,el:58,d:1.25,x:1.42,y:-.05,z:0},{canopy:1},/^(pilot1_|zaglowek1|mikrofon1|pasy1|spadochron1|uchwyt_spadochronu1|drazek)/],['Załoga',{az:28,el:17,d:3.4,x:1.1,y:.3,z:0},{canopy:1}],['Skrzydło',{az:142,el:28,d:8,x:-.6,y:.3,z:-3.4},{}],['Ogon',{az:140,el:16,d:6,x:-5.3,y:.7,z:0},{}],['Podwozie',{az:62,el:-10,d:4.2,x:0,y:-.35,z:0},{}],['Wnętrze',{az:122,el:26,d:14,x:-1.2,y:.1,z:0},{xray:1}]];
+const HV=[['Całość',{az:-66,el:13,d:24,x:-1,y:.1,z:0},{}],['Kabina przednia',{az:176,el:30,d:2.1,x:1.62,y:.1,z:0},{canopy:1}],['Kabina tylna',{az:222,el:30,d:2.4,x:.75,y:.15,z:0},{canopy:1}],['Tablica',{az:180,el:13,d:.86,x:1.76,y:.07,z:0},{canopy:1},/^(zaglowek1|fotel1|luzne_pasy1|tablica2|[ij]*_?j_|ekran_j|wsk_j)/],['Dźwignie',{az:180,el:58,d:1.25,x:1.42,y:-.05,z:0},{canopy:1},/^(zaglowek1|drazek)/],['Skrzydło',{az:142,el:28,d:8,x:-.6,y:.3,z:-3.4},{}],['Ogon',{az:140,el:16,d:6,x:-5.3,y:.7,z:0},{}],['Podwozie',{az:62,el:-10,d:4.2,x:0,y:-.35,z:0},{}],['Wnętrze',{az:122,el:26,d:14,x:-1.2,y:.1,z:0},{xray:1}]];
+const BEZ=/^(pilot|pasy|spadochron|uchwyt_spad|mikrofon)/; // hangar pokazuje pustą kabinę
 function hangar(w=0){const s=sceneB(),W=A=>PARTS.find(p=>p[1]==A);const info=(h,t,b='')=>{$('#hi').innerHTML=`<h3>${h}</h3><p>${t}</p>${b}`};
  const intro=()=>{if(s){s.mute=false;s.names=true}info('Poznaj szybowiec','Najedź na dowolną część, a zobaczysz jej nazwę. Kliknij, żeby przeczytać, do czego służy. Kółkiem myszy albo dwoma palcami przybliżysz model.')};
  intro();
@@ -152,9 +153,9 @@ function hangar(w=0){const s=sceneB(),W=A=>PARTS.find(p=>p[1]==A);const info=(h,
  // Drążek: przeciąganie ustawia dwa ukryte suwaki, które obsługuje też klawiatura
  const pad=$('.pad'),lek=e=>{const r=pad.getBoundingClientRect(),f=q=>Math.round(clamp(q,-1,1)*100);$('#hd').value=f((e.clientX-r.left-r.width/2)/34);$('#hw').value=f((e.clientY-r.top-r.height/2)/34);upd();swiec('hd','hw')};pad.onpointerdown=e=>{e.preventDefault();pad.setPointerCapture(e.pointerId);lek(e);pad.onpointermove=lek};pad.onpointerup=pad.onpointercancel=()=>pad.onpointermove=null;
  $('#h0').onclick=()=>{for(const i of['hd','hw','hu','hk','hb'])$('#'+i).value=0;upd()};
- const tlo=i=>s.sala(i?null:$('#hc').hidden?'hala':'tunel'),go=i=>{$$('#hv button').forEach((b,k)=>P(b,k==i));const o={canopy:0,xray:0,...HV[i][2]};const dz=HV[i][0]=='Dźwignie';s.ox=dz&&innerWidth>900?.22:0;s.set(o);uj(HV[i][1]);zr='';zk='';tlo(i);s.hide(HV[i][3]||null).hi().labels(dz?[{p:[1.6,.03,-.265],t:'Hamulce aerodynamiczne',o:[36,-52]},{p:[1.6,.01,.272],t:'Podwozie',o:[40,-46]}]:[]);P($('#ho'),o.canopy);P($('#hr'),o.xray)};$$('#hv button').forEach((b,i)=>b.onclick=()=>go(i));
+ const tlo=()=>s.sala($('#hc').hidden?'hala':'tunel'),go=i=>{$$('#hv button').forEach((b,k)=>P(b,k==i));const o={canopy:0,xray:0,...HV[i][2]};const dz=HV[i][0]=='Dźwignie';s.ox=dz&&innerWidth>900?.22:0;s.set(o);uj(HV[i][1]);zr='';zk='';tlo();s.hide(HV[i][3]?new RegExp(BEZ.source+'|'+HV[i][3].source):BEZ).hi().labels(dz?[{p:[1.6,.01,-.262],t:'Hamulce aerodynamiczne',o:[34,-44]},{p:[1.6,-.02,.268],t:'Podwozie',o:[-34,-44]},{p:[1.71,.10,-.253],t:'Klapy',o:[40,16]},{p:[1.735,-.235,-.075],t:'Zwalniacz liny',o:[-30,40]},{p:[1.418, -0.281, -0.186],t:'Trymer',o:[-44,-26]},{p:[1.404, -0.29, 0.195],t:'Balast wodny',o:[34,-28]}]:[]);P($('#ho'),o.canopy);P($('#hr'),o.xray)};$$('#hv button').forEach((b,i)=>b.onclick=()=>go(i));
  $('#ho').onclick=e=>{const v=s.G.canopy?0:1;s.set({canopy:v});P(e.target,v)};$('#hr').onclick=e=>{const v=s.G.xray?0:1;s.set({xray:v});P(e.target,v)};$('#hf').onclick=e=>{fl^=1;e.target.dataset.on=fl;P(e.target,fl);$('#hl').hidden=!fl;if(fl){go(0);uj(TUN)}upd()};
- s.onpick=p=>info(p[1],p[2]);go(HV[w]?w:0);upd();s.snap();if(!calm&&!w){s.cam.d=30;s.cam.az=90}}
+ s.onpick=p=>info(p[1],p[2]);go(HV[w]?w:0);upd();s.snap();if(!calm&&!w){s.cam.d=30;s.cam.az=-112}}
 
 /* ---- poradnik ---- */
 const zr=z=>{z=PZ[z]||z;return z[1]?`<a href="${z[1]}" target="_blank" rel="noopener">${z[0]}</a>`:`<span class="zr">${z[0]}</span>`};
@@ -282,7 +283,7 @@ function route(){const h=location.hash.slice(1)||'start',[v,a,c]=h.split('-'),vi
  $$('[data-v]').forEach(e=>e.hidden=e.dataset.v!=view);$('#kb').classList.toggle('te',view=='dziennik');$$('#top nav a').forEach(x=>x.hash=='#'+(view=='przedmiot'?'spl':view=='lot'?'pytania':view)?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
  if(view=='start')gate();if(view=='spl')home();if(view=='przedmiot')subject(a,c);if(view=='dziennik')logbook();if(view=='statystyki')statystyki();if(view=='pytania')bank(sub(a)?a:'');if(view=='cennik')offer();if(view=='hangar')hangar(+a||0);if(view=='poradnik')guide(a);if(view=='akrobacja')akro(a);if(view=='egzamin'){if(sub(a)){if(!X)examStart(a);else exam()}else examList()}if(view=='lot'){if(F)show();else start(sub(a)||a=='powtorki'?a:'mix',c)}
  scrollTo(0,0);account()}
-addEventListener('hashchange',route);
+addEventListener('hashchange',()=>Q.length&&route()); // przed wczytaniem pytań nie ma czego rysować
 addEventListener('keydown',e=>{if(e.target.matches('input')||e.ctrlKey||e.metaKey||e.altKey)return;if(/^[1-4]$/.test(e.key))$$('[data-v]:not([hidden]) .o button:enabled')[e.key-1]?.click()});
 if(SKLEP.blad){$('#bl').hidden=false;$('#bl a').href=SKLEP.blad}
 $('#srcs').innerHTML=SRCLIST.map(s=>`<li><a href="${s[2]}" target="_blank" rel="noopener">${s[0]}</a><span>${s[1]}</span></li>`).join('');
