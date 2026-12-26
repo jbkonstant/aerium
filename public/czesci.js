@@ -34,7 +34,7 @@ const PARTS=[
 [/^okienko/,'Okienko przesuwne','Zapewnia widoczność do przodu, gdy osłona zaparuje lub oblodzi się.'],[/^(oslona|ramka|zawiasy_osl)/,'Osłona kabiny','Otwiera się na bok. Nie zostawiaj jej otwartej na słońcu: skupia promienie jak soczewka.'],
 [/^burta|^kabina/,'Burta kabiny','Wewnętrzna wykładzina. Za nią biegną popychacze i przewody.'],
 [/^hamulec_kola/,'Hamulec koła','Tarczowy, hydrauliczny. Uruchamia go dźwignia na drążku.'],
-[/^(hamulec|listwa|nozyce|szczelina|skrzynka)/,'Hamulec aerodynamiczny','Trzy płyty wysuwają się z górnej powierzchni. Zmniejszają siłę nośną i mocno zwiększają opór.'],
+[/^(hamulec|listwa|nozyce|szczelina|skrzynka)/,'Hamulec aerodynamiczny','Płyty wysuwają się z górnej powierzchni skrzydła, w niektórych typach także z dolnej. Zmniejszają siłę nośną i mocno zwiększają opór.'],
 [/^klapa/,'Klapa','Zmienia wysklepienie profilu na większości rozpiętości. W tym typie współpracuje z lotką.'],
 [/^lotka/,'Lotka','Przechyla szybowiec. W górę wychyla się dalej niż w dół, żeby zmniejszyć niekorzystne odchylanie.'],
 [/^owiewki_nap/,'Owiewki napędu','Zakrywają popychacze wychodzące z obrysu skrzydła.'],[/^zawiasy_ogo/,'Zawiasy steru','Sprawdzasz je przy przeglądzie: bez luzów i zabezpieczone.'],[/^zawiasy/,'Zawiasy lotki i klapy','Muszą pracować lekko także przy ugiętym skrzydle.'],
@@ -54,4 +54,4 @@ const PARTS=[
 [/^statecznik_pion/,'Statecznik pionowy','Zapewnia stateczność kierunkową. W środku biegnie napęd steru wysokości.'],[/^(statecznik_poz|owiewka_ogona)/,'Statecznik poziomy','Układ T: leży nad śladem skrzydła. Zapewnia stateczność podłużną.'],
 [/^ster_kier/,'Ster kierunku','Odchyla nos. Pilnuje, żeby kadłub nie leciał bokiem, i pomaga wyjść z korkociągu.'],[/^ster_wys/,'Ster wysokości','Zmienia kąt natarcia, a przez to prędkość.'],
 [/^nitka/,'Wskaźnik ślizgu','Kawałek czerwonej włóczki przyklejony do szyby. Leży prosto, gdy lecisz równo, a ucieka na bok, gdy szybowiec leci trochę bokiem.'],[/^nawiew$/,'Wlot powietrza','W nosie, do przewietrzania kabiny.'],
-[/^znaki/,'Znaki rozpoznawcze','Litery przynależności i konkursowe. SP oznacza Polskę.'],[/^kadlub/,'Kadłub','Długość 8,7 m. Przód z laminatu, belka ogonowa z włókna węglowego.']];
+[/^znaki/,'Znaki rozpoznawcze','Litery przynależności i konkursowe. SP oznacza Polskę.'],[/^kadlub/,'Kadłub','Mieści kabinę i podwozie, a belka ogonowa łączy je ze statecznikami. Zwykle ma od 6 do 9 metrów długości. W nowszych szybowcach jest z laminatu szklanego lub węglowego.']];
