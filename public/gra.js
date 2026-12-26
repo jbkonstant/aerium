@@ -35,7 +35,7 @@ const sceneB=()=>B??=mk3(document.createElement('div'),{});
 const inView=e=>{if(!e.isConnected||!e.offsetParent)return false;const r=e.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight};
 const loop=n=>{requestAnimationFrame(loop);if(n-pv<14)return;const dt=Math.min((n-pv)/1000,.05);pv=n;for(const s of[A,B])if(s?.ok&&inView(s.el))s.frame(dt)};requestAnimationFrame(loop);
 function skyScene(el,hero){const box=$('.sc',el);if(!A){A=mk3(box,{drag:false});if(!A){el.classList.add('no3');return null}A.sky({v:calm?0:55})}
- A.mount(box);A.on=null;A.labels([]);const[t,h]=skyAt(0);A.tint(t,h,.96);A.set({xray:0,gear:0,brake:0,flap:0,canopy:0,elev:0,rud:0,yaw:0,ail:0,roll:0,pitch:0,flex:.6});
+ A.mount(box);A.on=null;A.labels([]);const[t,h]=skyAt(0);hero?A.tint('#4683bf','#e3ebf1',.96):A.tint(t,h,.96);A.set({xray:0,gear:0,brake:0,flap:0,canopy:0,elev:0,rud:0,yaw:0,ail:0,roll:0,pitch:0,flex:.6});
  if(hero){const wide=el.clientWidth>860;A.bg.H=900+Math.min(st.m,20000)*.45;A.ox=wide?.34:.1;A.oy=wide?-.02:.52;A.view({az:152,el:5,d:wide?19:20,x:-.6,y:.4,z:0});
   let px=0,py=0,on=0;el.onpointermove=e=>{const r=el.getBoundingClientRect();px=(e.clientX-r.left)/r.width*2-1;py=(e.clientY-r.top)/r.height*2-1;on=1};el.onpointerleave=()=>{on=0};
   A.on=(t,dt,S,G)=>{const w=calm?0:1,tx=on?px:Math.sin(t*.35)*.35*w,ty=on?py:Math.sin(t*.27)*.2*w;const wantR=8+tx*30,wantP=2-ty*9;G.ail=clamp((wantR-S.roll)/14,-1,1);G.elev=clamp((wantP-S.pitch)/6,-1,1);S.roll+=(wantR-S.roll)*Math.min(1,dt*1.7);G.roll=S.roll;S.pitch+=(wantP-S.pitch)*Math.min(1,dt*1.7);G.pitch=S.pitch;G.rud=G.ail*.5;G.nitka=-G.ail*14;G.flex=.6+Math.sin(t*1.3)*.05*w};
