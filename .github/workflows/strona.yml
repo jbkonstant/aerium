@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule: # świeża prognoza pogody sześć razy na dobę
+    - cron: '23 1,4,7,10,13,17 * * *'
 permissions:
   contents: read
   pages: write
@@ -23,6 +25,7 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v5
       - run: npm ci
+      - run: node narzedzia/prognoza.mjs public/prognoza.json
       - run: npm run build
         env:
           SITE: ${{ steps.pages.outputs.origin }}
