@@ -207,3 +207,7 @@ SOFTWARE.
 Obraz Ziemi / Earth imagery (ziemia-dzien.webp, ziemia-noc.webp)
 NASA Earth Observatory, Blue Marble i Black Marble. Materiał NASA, niechroniony prawem autorskim w USA. NASA nie popiera ani nie poleca tej strony.
 NASA Earth Observatory, Blue Marble and Black Marble. NASA material, not protected by copyright in the United States. NASA does not endorse this site.
+
+Pole magnetyczne Ziemi / Earth's magnetic field (symulatory.js)
+World Magnetic Model 2025, NOAA NCEI i British Geological Survey, na zlecenie NGA i DGC. Model w domenie publicznej, wartości przeliczone na rok 2027.
+World Magnetic Model 2025, NOAA NCEI and the British Geological Survey for NGA and DGC. Public domain model, values calculated for 2027.
