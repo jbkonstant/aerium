@@ -1,0 +1,8 @@
+// Sprawdza tory figur: node narzedzia/tory.cjs. Każda ma skończyć się lotem poziomym, w dobrym kierunku i bez absurdalnych prędkości.
+const fs=require('fs'),a=require('assert'),src=fs.readFileSync(__dirname+'/../public/akro.js','utf8').split('function akroSim')[0];
+const{FIG,lotFig,AKRO}=new Function('rad',src+';return{FIG,lotFig,AKRO}')(x=>x*Math.PI/180);
+const KURS={petla:0,polplecy:0,beczka:0,zawrot:180,wywrot:180,ranwers:180,linie:0,krag:0,wznoszacy:180,chandelle:180,koniczyna:90,humpty:0,kuban:180,odwkuban:180,kragplecy:0,slizg:0,lisc:0};
+const zle=[];for(const k in FIG)try{const P=lotFig(FIG[k]),q=P.at(-1),d=57.3,kurs=Math.abs(Math.atan2(q.f[2],q.f[0])*d),v=P.map(p=>p.v*3.6),n=P.map(p=>p.n);a(AKRO.some(x=>x[0]==k),k);a(P.every(p=>[...p.p,...p.f,...p.u,p.v].every(Number.isFinite)),k);
+ if(k in KURS)a(Math.abs(kurs-KURS[k])<4,`${k}: kurs ${kurs}`);a(Math.abs(q.f[1])<.05&&q.u[1]>.99,`${k}: nie kończy poziomo`);a(Math.max(...v)<230,`${k}: ${Math.max(...v)} km/h`);a(Math.max(...n)<4&&Math.min(...n)>-2.5,`${k}: ${Math.min(...n)}..${Math.max(...n)} g`);P.forEach(p=>{const e=FIG[k].e[p.i];if(e.n)a(Math.abs(p.n)<=(p.v/17.5)**2*(p.n<0?.8:1)+.15,`${k}: ${p.n.toFixed(1)} g przy ${(p.v*3.6).toFixed(0)} km/h, etap ${p.i}: za wolno, skrzydło by tego nie uniosło`)});FIG[k].e.forEach((e,i)=>{const t=P.filter(p=>p.i==i).length;a(t<1200,`${k}: etap ${i} bez końca`)});
+ console.log(k.padEnd(10),(P.length/60).toFixed(0)+' s',Math.round(Math.min(...v))+'–'+Math.round(Math.max(...v))+' km/h',Math.min(...n).toFixed(1)+'..'+Math.max(...n).toFixed(1)+' g','kurs '+kurs.toFixed(0))}catch(e){zle.push(e.message)}
+console.log(zle.length?"BŁĘDY\n"+zle.join("\n"):"OK "+Object.keys(FIG).length);process.exit(+!!zle.length);
