@@ -11,7 +11,7 @@ const SUBS=[ // id, kod, nazwa, pytań i minut na egzaminie ULC
  ['lacznosc','090','Łączność',12,25,'Przeliteruj znak'],
 ].map(([id,k,t,xn,xm])=>({id,k,t,xn,xm}));
 // Kolejność modułów w kursie i zdanie, które łączy moduł z poprzednim
-const TOR=[['wiedza','Zaczynasz od samego szybowca: z czego jest zbudowany i jak się nim steruje.'],['zasady','Znasz już budowę szybowca. Teraz zobaczysz, dlaczego on lata.'],['osiagi','Wiesz, skąd bierze się siła nośna. Teraz policzysz, jak daleko na niej dolecisz.'],['meteo','Umiesz policzyć dolot. Pora poznać powietrze, które Cię unosi.'],['nawigacja','Rozumiesz pogodę. Teraz poprowadzisz przez nią trasę.'],['prawo','Trasa gotowa. Sprawdź, którędy wolno lecieć i kto komu ustępuje.'],['lacznosc','Znasz przestrzeń i służby. Teraz nauczysz się z nimi rozmawiać.'],['procedury','Umiesz lecieć i rozmawiać przez radio. Teraz przećwiczysz, co robić, gdy coś idzie nie tak.'],['czlowiek','Szybowiec, trasę i procedury masz za sobą. Zostaje najważniejszy element: Ty.']];
+const TOR=[['wiedza','Zaczynasz od samego szybowca: z czego jest zbudowany i jak się nim steruje.'],['zasady','Znasz już budowę szybowca. Teraz zobaczysz, dlaczego on lata.'],['osiagi','Wiesz, skąd bierze się siła nośna. Teraz policzysz, jak daleko na niej dolecisz.'],['meteo','Umiesz policzyć dolot. Pora poznać powietrze, które Cię unosi.'],['nawigacja','Rozumiesz pogodę. Teraz poprowadzisz przez nią trasę.'],['prawo','Trasa gotowa. Sprawdź, którędy wolno lecieć i kto komu ustępuje.'],['lacznosc','Znasz przestrzeń i służby. Teraz nauczysz się z nimi rozmawiać.'],['procedury','Umiesz lecieć i rozmawiać przez radio. Teraz przećwiczysz start, lądowanie i to, co robić, gdy coś idzie nie tak.'],['czlowiek','Szybowiec, trasę i procedury masz za sobą. Zostaje najważniejszy element: Ty.']];
 
 const PH='https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak',GF='https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/glider_handbook',FA='https://www.faa.gov/regulations_policies/handbooks_manuals/aviation',SE='https://www.easa.europa.eu/en/document-library/easy-access-rules/easy-access-rules-standardised-european-rules-air',SB='https://www.easa.europa.eu/en/document-library/easy-access-rules/sailplane-rule-book-easy-access-rules',IC='https://www.icao.int';
 const pk=(n,t)=>['FAA, Pilot’s Handbook of Aeronautical Knowledge (8083-25C), rozdz. '+n+': '+t,PH],gf=(n,t)=>['FAA, Glider Flying Handbook (8083-13B), rozdz. '+n+': '+t,GF],se=t=>['EASA, SERA (rozp. 923/2012), '+t,SE],ic=(n,t)=>['ICAO, Załącznik '+n+': '+t,IC];
@@ -23,7 +23,7 @@ SAO:['EASA, Sailplane Rule Book, Part-SAO: operacje szybowcowe',SB],SFCL:['EASA,
 PARTMED:['Rozp. UE 1178/2011, załącznik IV (Part-MED)','https://eur-lex.europa.eu/eli/reg/2011/1178/oj'],R1178:['Rozp. UE 1178/2011, załącznik I (Part-FCL)','https://eur-lex.europa.eu/eli/reg/2011/1178/oj'],R376:['Rozp. UE 376/2014: zgłaszanie zdarzeń','https://eur-lex.europa.eu/eli/reg/2014/376/oj'],R996:['Rozp. UE 996/2010: badanie wypadków','https://eur-lex.europa.eu/eli/reg/2010/996/oj'],EASA:['EASA, Easy Access Rules','https://www.easa.europa.eu/en/document-library/easy-access-rules'],
 ERC:['European Resuscitation Council, wytyczne 2025','https://doi.org/10.1016/j.resuscitation.2025.110771'],PL:['Ustawa Prawo lotnicze (ISAP)','https://isap.sejm.gov.pl'],AIP:['AIP Polska (PAŻP)','https://www.ais.pansa.pl'],
 ICAO:['ICAO: konwencja chicagowska i załączniki',IC],ICAO2:ic(2,'przepisy ruchu'),ICAO10:ic(10,'łączność'),ICAO11:ic(11,'służby ruchu'),ICAO12:ic(12,'poszukiwanie i ratownictwo'),ICAO13:ic(13,'badanie wypadków'),ICAO14:ic(14,'lotniska')};
-const SRCLIST=[['Dziennik Ustaw 2025 poz. 947','Granice stałych stref P, D i R','https://eli.gov.pl/eli/DU/2025/947/ogl'],['Deutscher Wetterdienst','Prognoza pogody z modelu ICON-EU, licencja CC BY 4.0, wartości uśrednione','https://www.dwd.de/EN/ourservices/opendata/opendata.html'],['Urząd Lotnictwa Cywilnego','Rejestr lotnisk cywilnych i ewidencja lądowisk, 2026','https://ulc.gov.pl/lotniska/rejestr-lotnisk-i-ewidencja-ladowisk'],['OurAirports','Lotniska w Europie, drogi startowe i częstotliwości, domena publiczna','https://ourairports.com/data/'],['GUGiK i Natural Earth','Granice, rzeki, jeziora i miasta na mapach','https://www.naturalearthdata.com'],['IMGW-PIB, awiacja','Opis depesz METAR i TAF',SRC.IMGW[1]],['British Gliding Association','Safe Winch Launching, 2021, i Instructor Manual, 2025','https://www.gliding.co.uk/wp-content/uploads/sites/3/2015/04/Booklet-7th-edition-jan-21.pdf'],['EASA, przepisy ruchu SERA','Wydanie z sierpnia 2025',SE],['EASA, Sailplane Rule Book','Part-SAO i Part-SFCL dla szybowców',SB],['FAA, Glider Flying Handbook','8083-13B, 2024',GF],['FAA, Pilot’s Handbook of Aeronautical Knowledge','8083-25C, 2023 z uzupełnieniem z 2025',PH],['FAA, Aviation Weather Handbook','8083-28B, kwiecień 2026',FA],['European Resuscitation Council','Wytyczne resuscytacji, 2025',SRC.ERC[1]],['ICAO','Załączniki 2, 10, 11, 12, 13 i 14',IC],['Prawo lotnicze i rozporządzenia UE','1178/2011, 376/2014, 996/2010',SRC.PL[1]]];
+const SRCLIST=[['Dziennik Ustaw 2025 poz. 947','Granice stałych stref P, D i R','https://eli.gov.pl/eli/DU/2025/947/ogl'],['Deutscher Wetterdienst','Prognoza pogody z modelu ICON-EU, licencja CC BY 4.0, wartości uśrednione','https://www.dwd.de/EN/ourservices/opendata/opendata.html'],['Urząd Lotnictwa Cywilnego','Rejestr lotnisk cywilnych i ewidencja lądowisk, 2026','https://ulc.gov.pl/lotniska/rejestr-lotnisk-i-ewidencja-ladowisk'],['OurAirports','Lotniska w Europie, drogi startowe i częstotliwości, domena publiczna','https://ourairports.com/data/'],['GUGiK i Natural Earth','Granice, rzeki, jeziora i miasta na mapach','https://www.naturalearthdata.com'],['IMGW-PIB, awiacja','Opis depesz METAR i TAF',SRC.IMGW[1]],['British Gliding Association','Safe Winch Launching, 2021, i Instructor Manual, 2025','https://www.gliding.co.uk/wp-content/uploads/sites/3/2015/04/Booklet-7th-edition-jan-21.pdf'],['British Gliding Association, sytuacje awaryjne','Instructor Manual, rozdz. 2, luty 2026','https://members.gliding.co.uk/wp-content/uploads/sites/3/2025/10/2-Emergency-Procedures-feb-26.pdf'],['EASA, CS-22','Wymagania dla szybowców, przeciążenia dopuszczalne','https://www.easa.europa.eu/en/document-library/certification-specifications/group/cs-22-sailplanes-and-powered-sailplanes'],['EASA, przepisy ruchu SERA','Wydanie z sierpnia 2025',SE],['EASA, Sailplane Rule Book','Part-SAO i Part-SFCL dla szybowców',SB],['FAA, Glider Flying Handbook','8083-13B, 2024',GF],['FAA, Pilot’s Handbook of Aeronautical Knowledge','8083-25C, 2023 z uzupełnieniem z 2025',PH],['FAA, Aviation Weather Handbook','8083-28B, kwiecień 2026',FA],['European Resuscitation Council','Wytyczne resuscytacji, 2025',SRC.ERC[1]],['ICAO','Załączniki 2, 10, 11, 12, 13 i 14',IC],['Prawo lotnicze i rozporządzenia UE','1178/2011, 376/2014, 996/2010',SRC.PL[1]]];
 
 const BRIEF={
 prawo:[['Pierwszeństwo','Na kursach zbieżnych ustępuje ten, kto ma drugiego po prawej. Na kursach przeciwnych obaj odchylają się w prawo.'],['Minimum VMC','Poniżej 3050 m potrzebujesz zwykle 5 km widzialności, od 3050 m w górę 8 km. Od chmur: 1500 m w poziomie i 300 m w pionie, a nisko w klasie G wystarczy lecieć poza chmurami i widzieć ziemię.'],['Licencja w liczbach','Pierwszy samodzielny lot od 14 lat, SPL od 16. W ostatnich 24 miesiącach potrzebujesz 5 godzin, 15 startów i 2 lotów z instruktorem.'],['Dowódca','Za lot odpowiadasz Ty, także gdy obok siedzi ktoś bardziej doświadczony. W niebezpieczeństwie wolno odstąpić od przepisu, ale trzeba to potem zgłosić.'],['Wysokość nad ziemią','Nad miastem i ludźmi 300 m nad najwyższą przeszkodą w promieniu 600 m. Gdzie indziej 150 m.']],
@@ -78,6 +78,8 @@ const R=(...a)=>a.flatMap(x=>Array.isArray(x)?Array.from({length:x[1]-x[0]+1},(_
 const DZ={
 prawo:[['ruch','Pierwszeństwo i ruch','Obróć kurs drugiego statku i zobacz, kto komu ustępuje i w którą stronę.',R(160,171,172,223,230),[21]],
 ['dowodca','Dowódca i jego decyzje','Co wolno samemu, co za zgodą, a czego nie wolno nigdy? Rozstrzygnij jak dowódca.',R(158,159,162,[192,194],196),[]],
+['wysokosci',"Najmniejsze wysokości i pora dnia","Zmieniaj wysokość nad polem i nad miastem. Zobacz, od kiedy lot jest zgodny z przepisem.",R(),[]],
+['dokumenty',"Dokumenty szybowca i pilota","Weź po kolei każdy dokument i zdecyduj, gdzie ma się znajdować podczas lotu.",R(),[]],
 ['przestrzen','Przestrzeń powietrzna i VMC','Przesuwaj szybowiec po przekroju przestrzeni. Zobaczysz, gdzie potrzebujesz zezwolenia i jaka widzialność obowiązuje.',R([173,177],180,142,250),[22,23]],
 ['sluzby','Służby ruchu i informacja','Kontrola, FIS, alarm czy AIP? Wybierz, kto ci pomoże w danej chwili.',R(178,179,228,248,249),[]],
 ['licencja','Licencja krok po kroku','Przesuń wiek pilota i sprawdź, co wolno i jak długo ważne jest orzeczenie.',R([186,191],221,[225,227]),[]],
@@ -87,16 +89,26 @@ prawo:[['ruch','Pierwszeństwo i ruch','Obróć kurs drugiego statku i zobacz, k
 wiedza:[['budowa','Budowa płatowca','Prześwietl szybowiec i obejrzyj elementy, które niosą obciążenia. Model możesz obracać.',R(59,60,231),[]],
 ['stery','Stery i ich napęd','Wybierz ruch ręki lub nogi. Pętla pokaże, która klapka się wychyla i co wtedy robi szybowiec.',R(56,61),[3]],
 ['klapy','Klapy, hamulce i podwozie','Wysuń hamulce albo klapy i patrz, jak zmieniają się linie powietrza, prędkość i opadanie.',R(57,58),[5]],
-['przyrzady','Przyrządy pokładowe','Wybierz, co robi szybowiec, a cała tablica pokaże to na swoich wskazówkach. Kliknij przyrząd, żeby przeczytać, co mierzy.',R([50,55],62),[4]]],
+['zaczepy',"Zaczepy, lina i bezpiecznik","Zmień kąt i siłę liny, a zobaczysz, kiedy zaczep puści sam, a kiedy pęknie bezpiecznik.",R(),[]],
+['przyrzady','Przyrządy pokładowe','Wybierz, co robi szybowiec, a cała tablica pokaże to na swoich wskazówkach. Kliknij przyrząd, żeby przeczytać, co mierzy.',R([50,55],62),[4]],
+['cisnienia',"Błędy prędkościomierza i wysokościomierza","Wznieś się i zatkaj po kolei rurkę Pitota oraz otwór statyczny. Zobaczysz, jak przyrząd zaczyna kłamać.",R(),[]],
+['wariometr',"Wariometr i kompensacja","Ustaw ruch powietrza i ruch drążka. Porównaj, co pokażą trzy rodzaje wariometru.",R(),[]],
+['przeglad',"Montaż i przegląd przed lotem","Obchodzisz szybowiec dookoła. Zdecyduj, co zrobić z tym, co znajdziesz.",R(),[]]],
 osiagi:[['biegunowa','Biegunowa i wiatr','Zmień wiatr i ruch powietrza, a styczna do biegunowej wskaże najlepszą prędkość.',R([72,74]),[8]],
 ['wywazenie','Masa i wyważenie','Posadź pilotów o różnej masie i obserwuj, dokąd wędruje środek ciężkości.',R([64,69]),[7]],
+['start',"Start: powietrze, trawa i wiatr","Zmień temperaturę, wysokość lotniska, trawę i wiatr. Zobacz, jak rośnie albo maleje dobieg.",R(),[]],
+['balast',"Obciążenie powierzchni i balast","Dolej wody do skrzydeł i patrz, jak przesuwa się cała biegunowa.",R(),[]],
+['przeskok',"Prędkość przeskoku","Ustaw siłę następnego komina. Styczna pokaże, jak szybko do niego lecieć.",R(),[]],
 ['dolot','Dolot i wysokość','Ustaw wysokość, odległość i wiatr. Sprawdź, czy dolecisz z zapasem.',R(63,70,71),[6]]],
 czlowiek:[['tlen','Wysokość i niedotlenienie','Wznoś się i patrz, jak spadają ciśnienie tlenu i czas na reakcję.',R([75,80],83,84,106,234,246),[11]],
 ['ucho','Uszy, zatoki i gazy','Zmień wysokość i zobacz, co dzieje się z błoną bębenkową, gdy trąbka słuchowa jest niedrożna.',R(81,82),[]],
 ['g','Przeciążenia i błędnik','Zwiększ przeciążenie i sprawdź, kiedy pole widzenia zaczyna się zwężać.',R([89,92],235,236),[]],
 ['wzrok','Wzrok i obserwacja','Znajdź własną plamkę ślepą, a zrozumiesz, dlaczego można nie zauważyć drugiego szybowca.',R(93,94,233),[]],
+['zludzenia',"Złudzenia przy lądowaniu i w locie","Zmień szerokość i nachylenie pasa. Lecisz wciąż na tej samej wysokości, a wygląda to inaczej.",R(),[]],
+['klimat',"Upał, chłód i odwodnienie","Rozpoznaj po objawach, co dzieje się z pilotem, i zdecyduj, co zrobić.",R(),[]],
 ['sprawnosc','Alkohol, leki, sen','Zobacz, jak wolno organizm usuwa alkohol i dlaczego kawa nic tu nie zmienia.',R([85,88],95,99),[]],
 ['decyzje','Uwaga i decyzje','Sprawdź, ile sekund potrzebujesz, żeby zauważyć szybowiec lecący prosto na ciebie.',R([96,98],100,232),[]],
+['ryzyko',"Zagrożenia i błędy","Zagrożenie, błąd czy stan niepożądany? Rozpoznaj, na którym etapie jest pilot.",R(),[]],
 ['pomoc','Pierwsza pomoc','Uciskaj w dobrym tempie. Ekran podpowie, czy zwolnić, czy przyspieszyć.',R([101,105]),[9,10]]],
 meteo:[['atmosfera','Atmosfera i ciśnienie','Wznieś szybowiec i patrz, jak spadają ciśnienie, temperatura i gęstość powietrza.',R(118,125,127,131),[]],
 ['rownowaga','Równowaga powietrza','Ustaw, jak szybko stygnie otoczenie, a zobaczysz, czy bąbel wróci, czy pójdzie w górę.',R(113,124,126),[]],
@@ -118,19 +130,35 @@ nawigacja:[['ziemia','Ziemia i współrzędne','Obracaj Ziemię i przesuwaj punk
 ['wiatr','Trójkąt prędkości','Ustaw drogę i wiatr, a kurs i prędkość podróżna policzą się same.',R(145,147),[]],
 ['deklinacja','Deklinacja i inklinacja','Obracaj Ziemię i zobacz, jak jej pole magnetyczne ustawia igłę busoli w każdym miejscu.',R(132,134),[]],
 ['busola','Kurs i busola','Przejdź od kursu rzeczywistego do kursu busoli, dodając deklinację i dewiację.',R(54,133,135),[15]],
-['wysokosci','QNH, QFE i poziom lotu','Ta sama pozycja, trzy różne wskazania. Zobacz, od czego liczysz wysokość.',R(131,[142,144]),[]]],
-procedury:[['swiatla','Sygnały i ratownictwo','Radio milczy, a wieża świeci. Odczytaj sygnał.',R([164,167],157,218,251),[18,20]],
+['wysokosci','QNH, QFE i poziom lotu','Ta sama pozycja, trzy różne wskazania. Zobacz, od czego liczysz wysokość.',R(131,[142,144]),[]],
+['satelity',"Nawigacja satelitarna","Zmieniaj liczbę satelitów i ich położenie na niebie. Zobacz, jak zmienia się pewność pozycji.",R(),[]],
+['plan',"Plan przelotu","Ustaw długość trasy, średnią prędkość i godzinę startu. Sprawdź, czy zdążysz przed końcem termiki.",R(),[]]],
+procedury:[['wyciagarka',"Start za wyciągarką i zerwanie liny","Ustaw wysokość zerwania liny i długość lotniska. Zobacz, którą drogę wybrać.",R(),[]],
+['hol',"Lot za samolotem","Przesuń szybowiec względem holówki. Zobaczysz, które położenie jest dobre, a które grozi wypadkiem.",R(),[]],
+['lina',"Gdy lina nie odchodzi","Wybierz sytuację i przejdź kolejne kroki. Czytaj je na głos.",R(),[]],
+['komin',"Wspólne krążenie","Oceń zachowanie pilotów w kominie. Kto zrobił dobrze, a kto stworzył zagrożenie?",R(),[]],
+['ladowanie',"Podejście i lądowanie","Zmieniaj wiatr i porywy. Zobacz, jaką prędkość podejścia wybrać i jak szybko miniesz trawę.",R(),[]],
+['teren',"Lądowanie w terenie","Obniżaj szybowiec i patrz, kiedy szukasz noszenia, kiedy wybierasz pole, a kiedy już tylko lądujesz.",R(),[]],
+['awarie',"Awarie w locie","Osiem kart awaryjnych. Wybierz awarię i przeczytaj kolejność czynności.",R(),[]],
+['przymus',"Lądowanie awaryjne: drzewa, woda, druty","Wybierz przeszkodę i przejdź kolejne kroki od podejścia do wyjścia z kabiny.",R(),[]],
 ['skok','Skok ratowniczy','Szybowiec jest niesterowny. Wykonaj czynności w dobrej kolejności, zanim skończy się wysokość.',R(163,169,170,222),[19]],
+['ewakuacja',"Ewakuacja i ratunek na ziemi","Szybowiec się zatrzymał. Wybierz sytuację i zobacz, co robisz w pierwszych minutach.",R(),[]],
+['swiatla','Sygnały i ratownictwo','Radio milczy, a wieża świeci. Odczytaj sygnał.',R([164,167],157,218,251),[18,20]],
 ['zdarzenia','Zdarzenia i odpowiedzialność','Wypadek, poważny incydent czy incydent? Zdecyduj, z czym masz do czynienia.',R([151,156],158,[159,162],168,171,[193,196],[219,221],197,223,239,250,252),[]]],
 zasady:[['profil','Siła nośna i profil','Dokładny opływ policzony dla profilu. Zwiększaj kąt natarcia i znajdź przeciągnięcie.',R(0,4,5,13,[17,24],34,[36,38],41,45,240,243),[]],
 ['opor','Opór i doskonałość','Dwa rodzaje oporu, dwie krzywe. Znajdź prędkość, przy której ich suma jest najmniejsza.',R([14,16],40,42,43,241),[]],
 ['osie','Osie i stery','Wybierz ster i zobacz, wokół której osi obraca się szybowiec.',R(26,30,31,33,35,46,47,242),[2]],
 ['statecznosc','Stateczność','Przesuń środek ciężkości, daj podmuch i sprawdź, czy szybowiec sam wróci do lotu.',R(25,[27,29],245),[]],
 ['zakret','Zakręt i przeciążenie','Przechyl szybowiec. Zobacz, jak rosną przeciążenie i prędkość przeciągnięcia.',R([9,12],32,49,244),[0]],
+['slizg',"Ślizg i lot bokiem","Ustaw kąt ślizgu i hamulce. Zobacz, o ile stromiej szybowiec schodzi do lądowania.",R(),[]],
 ['korkociag','Autorotacja i korkociąg','Szybowiec już się kręci. Wyprowadź go we właściwej kolejności.',R([1,3],39),[1]],
-['flatter','Flatter i granice prędkości','Rozpędzaj się i obserwuj skrzydła. Potem zdejmij wyważenie lotek.',R([6,8],44,48),[]]],
+['flatter','Flatter i granice prędkości','Rozpędzaj się i obserwuj skrzydła. Potem zdejmij wyważenie lotek.',R([6,8],44,48),[]],
+['obwiednia',"Obwiednia obciążeń","Przesuwaj punkt po wykresie. Zobaczysz, gdzie skrzydło się przeciągnie, a gdzie może się złamać.",R(),[]]],
 lacznosc:[['alfabet','Alfabet i znaki','Cały alfabet lotniczy z wymową i ćwiczeniem. Przeliteruj znak rejestracyjny i sprawdź się.',R(201,208,211,214),[]],
 ['fale','Fale i zasięg','Wznieś się i zobacz, jak rośnie zasięg radia ponad krzywizną Ziemi.',R(202,204,205),[25]],
-['depesze','Depesze','Powtórzyć w całości czy tylko potwierdzić? Zdecyduj jak w kabinie.',R([198,200],203,206,207,209,210,212,213,[215,217]),[24,26]]]};
+['depesze','Depesze','Powtórzyć w całości czy tylko potwierdzić? Zdecyduj jak w kabinie.',R([198,200],203,206,207,209,210,212,213,[215,217]),[24,26]],
+['krag',"Rozmowa w kręgu krok po kroku","Przejdź krąg od startu do lądowania i przeczytaj na głos, co mówi się w każdym miejscu.",R(),[]],
+['mayday',"Wezwanie pomocy","MAYDAY, PAN PAN czy zwykła rozmowa? Zdecyduj, jak zgłosić każdą sytuację.",R(),[]],
+['awaria',"Awaria radia i transponder","Ustaw kod transpondera i zobacz, co zobaczy na ekranie kontroler.",R(),[]]]};
 for(const s in DZ)DZ[s]=DZ[s].map(([id,t,d,g,z])=>({id,t,d,g:new Set(g),z}));
-const ETM=[["Powietrze",3],["Wiatr i teren",3],["Woda w powietrzu",3],["Pogoda z daleka",3],["Prognoza i decyzja",3]]; // etapy modułu meteorologii: nazwa i liczba rozdziałów
+const ETM={wiedza:[["Konstrukcja i stery",4],["Przyrządy",3],["Przed lotem",1]],zasady:[["Siły w locie",2],["Sterowanie",4],["Granice",3]],osiagi:[["Masa i start",3],["Dalej i szybciej",3]],meteo:[["Powietrze",3],["Wiatr i teren",3],["Woda w powietrzu",3],["Pogoda z daleka",3],["Prognoza i decyzja",3]],nawigacja:[["Mapa i wiatr",3],["Busola i wysokość",3],["W trasie",2]],prawo:[["Dowódca i zasady",4],["Przestrzeń i służby",2],["Pilot",2],["Zdarzenia i urzędy",2]],lacznosc:[["Podstawy rozmowy",3],["Radio w praktyce",3]],procedury:[["Start",3],["Lot i lądowanie",3],["Sytuacje awaryjne",4],["Sygnały i zgłoszenia",2]],czlowiek:[["Ciało na wysokości",3],["Zmysły i sprawność",4],["Myślenie i pomoc",3]]}; // etapy modułów: nazwa i liczba rozdziałów

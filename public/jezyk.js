@@ -1,7 +1,7 @@
 // Języki. Treść źródłowa jest po polsku; dla innych języków słownik podmienia teksty w chwili, gdy trafiają na stronę.
 const WER=new URL(document.currentScript.src).search; // ?v=… dopisuje astro.py
 const JEZYKI={pl:['Polski','<path fill="#fff" d="M0 0h24v8H0z"/><path fill="#d4213d" d="M0 8h24v8H0z"/>'],en:['English','<path fill="#012169" d="M0 0h24v16H0z"/><path stroke="#fff" stroke-width="3.200" d="m0 0 24 16M24 0 0 16"/><path stroke="#c8102e" stroke-width="1.300" d="m0 0 24 16M24 0 0 16"/><path stroke="#fff" stroke-width="5.200" d="M12 0v16M0 8h24"/><path stroke="#c8102e" stroke-width="3" d="M12 0v16M0 8h24"/>']};
-const LANG=(()=>{let l;try{l=localStorage.getItem('aerium-jezyk')}catch{}return JEZYKI[l]?l:(navigator.languages||['pl']).some(x=>/^pl/i.test(x))?'pl':'en'})();
+const LANG=(()=>{let l;try{l=localStorage.getItem('aerium-jezyk')}catch{}return JEZYKI[l]?l:'en'})();
 document.documentElement.lang=LANG;
 const LC=LANG=='pl'?'pl-PL':'en-GB';
 let SLOW={};
