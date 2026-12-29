@@ -43,10 +43,3 @@ Plik CNAME nie jest potrzebny, bo stronę buduje GitHub Actions.
 3. Authentication, URL Configuration: w Site URL i Redirect URLs wpisz adres strony, czyli `https://aerium.com.pl/`.
 4. Authentication, Providers: włącz e-mail oraz wybrane serwisy (Google, Facebook, Apple). Każdy poprosi o identyfikator i klucz z panelu dewelopera danego serwisu.
 5. W `public/ustawienia.js` wpisz Project URL, klucz publishable i listę włączonych dostawców.
-
-## Sprzedaż
-
-Ustawienia są w `public/ustawienia.js`. Pusty `link` oznacza, że cały kurs jest bezpłatny.
-Regulamin GitHub Pages nie pozwala prowadzić tam sklepu ani płatnej usługi, więc przed włączeniem płatności przenieś stronę, na przykład do Cloudflare Pages lub Netlify. Buduje się tym samym poleceniem: `npm run build`, katalog `dist`.
-
-Skrót kodu dostępu: `printf 'KOD' | sha256sum` (kod wielkimi literami).

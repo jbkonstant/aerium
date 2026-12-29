@@ -14,7 +14,7 @@ const mapa=(()=>{
  napisy=c=>{const Z=[],F=getComputedStyle(document.body).fontFamily;return(t,x,y,r,f,kol='#0a2038',a='center')=>{c.font=f+F;const w=c.measureText(t).width+6,h=r+4,x0=a=='center'?x-w/2:x-3,y0=y-h/2;for(const q of Z)if(x0<q[2]&&x0+w>q[0]&&y0<q[3]&&y0+h>q[1])return false;Z.push([x0,y0,x0+w,y0+h]);c.textAlign=a;c.textBaseline='middle';c.lineWidth=3;c.lineJoin='round';c.strokeStyle='#ffffffd9';c.strokeText(t,x,y);c.fillStyle=kol;c.fillText(t,x,y);return true}};
  // o: rysuj(c,V) maluje w pikselach strony; klik(V,px,py,e), ruch(V,px,py) zwraca podpis przy kursorze, zmiana() po zatrzymaniu, max: największe przybliżenie
  const nowa=(box,o)=>{const c=document.createElement('canvas'),g=c.getContext('2d');c.tabIndex=0;c.setAttribute('role','application');c.setAttribute('aria-label',T(o.opis));c.className='mc';box.prepend(c);
-  const et=document.createElement('div');et.className='et';et.hidden=true;et.translate=false;box.append(et);
+  const et=document.createElement('div');et.className='dym_';et.hidden=true;et.translate=false;box.append(et);
   let w=0,h=0,cx=W/2,cy=H/2,s=0,smin=.05,kl=0,lot=0,cz=0,cel_=EU,do_=1;
   const V={get s(){return s},get w(){return w},get h(){return h},px:X=>(X-cx)*s+w/2,py:Y=>(Y-cy)*s+h/2,X:x=>(x-w/2)/s+cx,Y:y=>(y-h/2)/s+cy,blisko:(X,Y,m=30)=>{const x=(X-cx)*s+w/2,y=(Y-cy)*s+h/2;return x>-m&&y>-m&&x<w+m&&y<h+m},swiat:(f)=>{g.save();g.setTransform(do_*s,0,0,do_*s,do_*(w/2-cx*s),do_*(h/2-cy*s));f(g,1/s);g.restore()}};
   const ogr=()=>{s=Math.max(smin,Math.min(o.max||2,s));const a=w/2/s,b=h/2/s;cx=2*a>W+400?W/2:Math.max(a-200,Math.min(W+200-a,cx));cy=2*b>H+400?H/2:Math.max(b-200,Math.min(H+200-b,cy));c.style.touchAction=s>smin*1.02?'none':'pan-y'},
