@@ -125,7 +125,7 @@ meteo:[['atmosfera','Atmosfera i ciśnienie','Wznieś szybowiec i patrz, jak spa
 ['sondaz','Sondaż i siła termiki','Wybierz masę powietrza i godzinę. Wykres pokaże, kiedy ruszy termika, jak wysoko sięgnie i czy chmury się nie rozleją.',R(128),[]],
 ['depesze','Depesze METAR i TAF','Klikaj grupy depeszy i czytaj, co znaczą.',R(),[]],
 ['prognoza','Przewidywanie pogody','Przesuwaj dzień prognozy i patrz, jak rozbiegają się obliczenia. Tak wygląda niepewność.',R(109),[]]],
-nawigacja:[['ziemia','Ziemia i współrzędne','Obracaj Ziemię i przesuwaj punkt. Zobacz siatkę współrzędnych, ortodromę, loksodromę i granicę dnia.',R(138,146,150),[]],
+nawigacja:[['ziemia','Ziemia i współrzędne','Obracaj Ziemię i przesuwaj punkt. Zobacz siatkę współrzędnych, ortodromę, loksodromę, granicę dnia i to, skąd wzięła się mila morska.',R(138,146,150),[]],
 ['mapa','Mapa, skala i czas','Zmierz odcinek na mapie i zamień go na kilometry, mile i minuty.',R(136,137,[139,141],148,149,228),[16,17]],
 ['wiatr','Trójkąt prędkości','Ustaw drogę i wiatr, a kurs i prędkość podróżna policzą się same.',R(145,147),[]],
 ['deklinacja','Deklinacja i inklinacja','Obracaj Ziemię i zobacz, jak jej pole magnetyczne ustawia igłę busoli w każdym miejscu.',R(132,134),[]],
