@@ -1,7 +1,7 @@
 # Prognoza dla Europy z otwartych danych DWD (model ICON-EU, CC BY 4.0). Uruchamia ją workflow po każdym głównym przebiegu modelu.
 # python3 icon.py KATALOG [adres działającej strony, z której bierze gotowe pliki, gdy przebieg się nie zmienił]
 # Wynik: spis.json, warstwy mapy <warstwa>-<dzień>.gz (uint8, różnice w wierszu) i kafle ze szczegółami k<w>-<k>.gz (int16, różnice w wierszu).
-import sys,os,json,gzip,math,time,urllib.request,datetime as dt
+import sys,os,json,gzip,math,time,urllib.request,urllib.error,datetime as dt
 from concurrent.futures import ThreadPoolExecutor
 from zoneinfo import ZoneInfo
 import numpy as np
@@ -16,7 +16,7 @@ def pobierz(u,proby=5):
         try:
             with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'aerium.com.pl'}),timeout=60) as o:return o.read()
         except Exception as e:
-            if getattr(e,'code',0)==404 or i==proby-1:raise
+            if getattr(e,'code',0)==404 or i==proby-1:print('nie pobrano',u.split('/p/')[-1],e);raise
             time.sleep(2*(i+1))
 def jest(u):
     try:
@@ -77,10 +77,19 @@ def licz(wy,r):
     FH=[[min(120,max(1,int((dt.datetime(d.year,d.month,d.day,g,tzinfo=PL)-r).total_seconds()//3600))) for g in GODZ] for d in D]
     PH=[[min(120,max(0,int((dt.datetime(d.year,d.month,d.day,h,tzinfo=UTC)-r).total_seconds()//3600))) for h in PRO] for d in D]
     trzy=lambda f:(f//3*3,min(120,-(-f//3)*3)) # na wysokościach wystarczą dane co trzy godziny
-    pot={(v,x,None) for q in FH for f in q for v in POJ for x in((f,f-1) if v in SUMY else (f,)) if x>0}
+    pot={(v,x,None) for q in FH for f in q for v in POJ for x in(f,f-1 if v in SUMY else f,*trzy(f)) if x>0}
     PF={x for q in FH for f in q for x in trzy(f)}|{f for q in PH for f in q};pot|={(v,f,p) for f in PF for v,L in(('T',POZ),('FI',POZ),('RELHUM',POZ),('U',WP),('V',WP)) for p in L}
     siatka(r);hs=pole(nazwa(r,'HSURF',0));print('plików',len(pot),flush=True);t0=time.time();pot=sorted(pot,key=str)
-    with ThreadPoolExecutor(16) as e:P=dict(zip(pot,e.map(lambda q:pole(nazwa(r,*q)),pot)))
+    def moze(q):
+        try:return pole(nazwa(r,*q))
+        except urllib.error.HTTPError as e:
+            if e.code!=404:raise
+    with ThreadPoolExecutor(16) as e:P=dict(zip(pot,e.map(moze,pot)))
+    for q in(br:=[q for q in pot if P[q] is None]): # godziny, których DWD nie podaje, liczymy z sąsiednich; sumy i średnie od początku prognozy przez przyrost
+        v,f,p=q;F=[x for w,x,o in pot if (w,o)==(v,p) and P[w,x,o] is not None and (w,x,o) not in br];a=max((x for x in F if x<f),default=None);b=min((x for x in F if x>f),default=None);m=(lambda k:k) if v[:3]=='ASW' else (lambda k:1)
+        if a is None and b is None or (b or f)-(a or f)>14:raise RuntimeError(f'brak danych {q}')
+        P[q]=P[v,b,p] if a is None else P[v,a,p] if b is None else (P[v,a,p]*m(a)+(P[v,b,p]*m(b)-P[v,a,p]*m(a))*((f-a)/(b-a)))/m(f)
+    print('brakujące',len(br),sorted({(v,f) for v,f,_ in br})[:40])
     print('pobrane',round(time.time()-t0),'s',flush=True);la,lo=np.meshgrid(Y0+np.arange(NY)*DY,X0+np.arange(NX)*DX,indexing='ij')
     def w(v,f,p=None):
         a,b=(f,f) if p is None else trzy(f);A=P[v,a,p];return A if a==b else A+(P[v,b,p]-A)*((f-a)/(b-a))
