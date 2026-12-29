@@ -26,7 +26,7 @@ jobs:
         uses: actions/configure-pages@v5
       - run: npm ci
       # bez dostępu do danych strona wdraża się dalej, z poprzednią prognozą
-      - run: pip install --break-system-packages eccodes numpy && python3 narzedzia/icon.py public/icon ${{ steps.pages.outputs.base_url }}/icon/
+      - run: pip install --break-system-packages eccodes numpy scipy && python3 narzedzia/icon.py public/icon ${{ steps.pages.outputs.base_url }}/icon/
         continue-on-error: true
         timeout-minutes: 25
       - run: npm run build
