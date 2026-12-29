@@ -3,8 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  schedule: # świeża prognoza pogody sześć razy na dobę
-    - cron: '23 1,4,7,10,13,17 * * *'
+  schedule: # nowe przebiegi modelu są gotowe około 4, 10, 16 i 22 UTC
+    - cron: '23 4,7,10,16,22 * * *'
 permissions:
   contents: read
   pages: write
@@ -25,7 +25,10 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v5
       - run: npm ci
-      - run: node narzedzia/prognoza.mjs public/prognoza.json
+      # bez dostępu do danych strona wdraża się dalej, z poprzednią prognozą
+      - run: pip install --break-system-packages eccodes numpy && python3 narzedzia/icon.py public/icon ${{ steps.pages.outputs.base_url }}/icon/
+        continue-on-error: true
+        timeout-minutes: 25
       - run: npm run build
         env:
           SITE: ${{ steps.pages.outputs.origin }}
