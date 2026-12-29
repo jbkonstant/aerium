@@ -6,6 +6,9 @@ revoke all on schema prywatne from public, anon, authenticated;
 create table if not exists prywatne.sol (dzien date primary key, s uuid not null default gen_random_uuid());
 create table if not exists prywatne.osoby (dzien date, konto boolean, kto bytea, primary key (dzien, konto, kto));
 create table if not exists prywatne.strony (dzien date, co text, ile int not null default 1, primary key (dzien, co));
+-- Kraj podaje serwer pośredniczący (nagłówek cf-ipcountry); zapisujemy tylko liczbę osób z kraju w danym dniu, bez związku ze skrótem.
+create table if not exists prywatne.kraje (dzien date, kraj text, ile int not null default 1, primary key (dzien, kraj));
+alter table prywatne.kraje enable row level security;
 alter table prywatne.sol enable row level security;
 alter table prywatne.osoby enable row level security;
 alter table prywatne.strony enable row level security;
@@ -20,6 +23,7 @@ declare
   d date := (now() at time zone 'Europe/Warsaw')::date;
   h json := nullif(current_setting('request.headers', true), '')::json;
   z uuid;
+  k text := upper(coalesce(h->>'cf-ipcountry', ''));
 begin
   if p is null or length(p) > 60 or p !~ '^[a-z]+(-[a-z0-9]+){0,2}$' or prywatne.wlasciciel() then return; end if;
   delete from prywatne.sol where dzien < d;
@@ -28,6 +32,9 @@ begin
   -- shortcut: sztywne limity dzienne chronią bazę przed zapchaniem, podnieś je przy ponad 20 000 osób dziennie
   if (select count(*) from prywatne.osoby where dzien = d) < 40000 then
     insert into prywatne.osoby values (d, false, sha256(convert_to(z || coalesce(h->>'cf-connecting-ip', split_part(h->>'x-forwarded-for', ',', 1), '') || coalesce(h->>'user-agent', ''), 'UTF8'))) on conflict do nothing;
+    if found then
+      insert into prywatne.kraje values (d, case when k ~ '^[A-Z]{2}$' then k else 'XX' end) on conflict (dzien, kraj) do update set ile = kraje.ile + 1;
+    end if;
     if auth.uid() is not null then
       insert into prywatne.osoby values (d, true, sha256(convert_to(z::text || auth.uid(), 'UTF8'))) on conflict do nothing;
     end if;
@@ -49,7 +56,8 @@ begin
     'konta', (select count(*) from auth.users where email_confirmed_at is not null),
     'nowe', (select count(*) from auth.users where email_confirmed_at is not null and (created_at at time zone 'Europe/Warsaw')::date >= od),
     'dni', (select json_agg(json_build_array(g::date, (select count(*) from prywatne.osoby where dzien = g::date and not konto), (select count(*) from prywatne.osoby where dzien = g::date and konto)) order by g) from generate_series(od::timestamp, d::timestamp, '1 day') g),
-    'strony', (select coalesce(json_agg(json_build_array(co, n) order by n desc, co), '[]') from (select co, sum(ile) n from prywatne.strony where dzien >= od group by co order by n desc, co limit 30) x));
+    'strony', (select coalesce(json_agg(json_build_array(co, n) order by n desc, co), '[]') from (select co, sum(ile) n from prywatne.strony where dzien >= od group by co order by n desc, co limit 30) x),
+    'kraje', (select coalesce(json_agg(json_build_array(kraj, n) order by n desc, kraj), '[]') from (select kraj, sum(ile) n from prywatne.kraje where dzien >= od group by kraj order by n desc, kraj limit 20) y));
 end $$;
 
 revoke all on function prywatne.wlasciciel() from public;
