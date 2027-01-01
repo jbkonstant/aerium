@@ -6,7 +6,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - run: pip install --break-system-packages eccodes numpy scipy && free -g && (while sleep 20; do free -m | awk 'NR==2{print "pamiec MB", $3}'; done & time python3 narzedzia/swiat.py swiat)
+      - run: pip install --break-system-packages eccodes numpy scipy tzdata && free -g && (while sleep 20; do free -m | awk 'NR==2{print "pamiec MB", $3}'; done & time python3 narzedzia/swiat.py swiat)
         timeout-minutes: 50
       - uses: actions/upload-artifact@v4
         with: { name: swiat, path: swiat, retention-days: 1 }

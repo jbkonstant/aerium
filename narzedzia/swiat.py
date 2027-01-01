@@ -8,7 +8,7 @@ icon.URL=os.environ.get('ICON_SWIAT_URL','https://opendata.dwd.de/weather/nwp/v1
 from icon import nazwa,GODZ,DNI,WAR,KP,WP,KR,KN,roz8,roz16,UTC
 POZ=[950,925,900,850,800,700,600,500] # dwa poziomy więcej niż w Europie: nad wysoko położonymi pustyniami kominy sięgają 5 km n.p.m.
 D=.25;REG={'apn':(-170,7,'America/Denver'),'apd':(-82,-56,'America/Sao_Paulo'),'afr':(-26,-36,'Africa/Cairo'),'azj':(26,-11,'Asia/Kolkata'),'oce':(110,-48,'Australia/Sydney')} # lewy dolny róg, strefa, od której liczymy dni
-KROK=3;PROF=[8,11,14,17,20] # co ile godzin bierzemy dane; godziny miejscowe profili
+KROK=3;KON=129;PROF=[8,11,14,17,20] # co ile godzin bierzemy dane; godziny miejscowe profili
 KC=[(f'{v}_{p}hPa',s) for v,s,L in(('temperature',10,POZ),('geopotential_height',1,POZ),('relative_humidity',1,POZ),('wind_u',10,WP),('wind_v',10,WP)) for p in L];ICN=icon.ICN
 POJ=icon.POJ;S0=np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)),'swiat-strefy.npz'));STR=[str(s) for s in S0['strefy']]
 MA={r:S0[r]>0 for r in REG};TZ=np.concatenate([S0[r][MA[r]] for r in REG]).astype(int)-1;N=len(TZ)
@@ -25,7 +25,7 @@ def ostatni():
     t=dt.datetime.now(UTC).replace(minute=0,second=0,microsecond=0);t-=dt.timedelta(hours=t.hour%12) # dwa przebiegi na dobę: każdy to kilka GB do pobrania
     for i in range(4):
         r=t-dt.timedelta(hours=12*i)
-        if icon.jest(nazwa(r,'CAPE_ML',120)) and icon.jest(nazwa(r,'V',120,700)):return r
+        if icon.jest(nazwa(r,'CAPE_ML',KON)) and icon.jest(nazwa(r,'V',KON,700)):return r
     raise SystemExit('brak przebiegu modelu')
 def slonce(t): # kosinus odległości słońca od zenitu w każdym oczku; t to godziny UTC od przebiegu (osobno dla oczka)
     d=R0.timetuple().tm_yday-1+(R0.hour+t)/24;e=np.radians(-23.44*np.cos(2*np.pi*(d+10)/365.25));h=np.radians(((R0.hour+t)%24-12)*15+LO);a=np.radians(LA);return np.maximum(0,np.sin(a)*np.sin(e)+np.cos(a)*np.cos(e)*np.cos(h))
@@ -39,7 +39,7 @@ def main(wy):
     print('przebieg',cel,flush=True);t0=time.time();od=lambda v:icon.odczyt(icon.pobierz(nazwa(r,v,0))).astype(float);w,g,n,p,bl,NT=oczka(od('CLAT'),od('CLON'))
     def pole(q):
         a=icon.odczyt(icon.pobierz(nazwa(r,*q)));assert len(a)==NT,(q,len(a));o=np.bincount(g,a[w],N)/n;o[p]=a[bl];return o.astype(np.float32)
-    hs=pole(('HSURF',0));K=range(0,121,KROK);pot=[(v,f,l) for v,L in[(v,[None]) for v in POJ]+[(ICN[v],L) for v,L in(('temperature',POZ),('geopotential_height',POZ),('relative_humidity',POZ),('wind_u',WP),('wind_v',WP))] for l in L for f in K if f or v not in icon.SUMY|{'VMAX_10M'}]
+    hs=pole(('HSURF',0));K=range(0,KON+1,KROK);pot=[(v,f,l) for v,L in[(v,[None]) for v in POJ]+[(ICN[v],L) for v,L in(('temperature',POZ),('geopotential_height',POZ),('relative_humidity',POZ),('wind_u',WP),('wind_v',WP))] for l in L for f in K if f or v not in icon.SUMY|{'VMAX_10M'}]
     def moze(q):
         try:return pole(q)
         except Exception as e:print('::warning::brak pola',q,repr(e)[:80]);return None
@@ -61,15 +61,15 @@ def main(wy):
     def krok(T,f):return T[np.clip((f/KROK).astype(int),0,len(K)-2),ix]
     OP=np.maximum(0,np.diff(P['TOT_PREC',None],axis=0))/KROK
     dzien0={}
-    for rg,(_,_,s) in REG.items():
-        l=r.astimezone(ZoneInfo(s));dzien0[rg]=l.date()+dt.timedelta(days=int(l.hour>=20))
+    for rg,(_,_,s) in REG.items(): # dane są gotowe około pięciu godzin po starcie modelu: pierwszy dzień to ten, który wtedy trwa
+        l=(r+dt.timedelta(hours=5)).astimezone(ZoneInfo(s));dzien0[rg]=l.date()+dt.timedelta(days=int(l.hour>=20))
     RG=np.repeat(np.arange(len(REG)),[int(MA[q].sum()) for q in REG])
     def czas(d,godz): # godzina miejscowa na godziny od przebiegu
         o=np.zeros((len(REG),len(STR)),np.float32)
         for k,q in enumerate(REG):
             a=dzien0[q]+dt.timedelta(days=d)
             for m in np.unique(TZ[RG==k]):o[k,m]=(dt.datetime(a.year,a.month,a.day,godz,tzinfo=ZoneInfo(STR[m]))-r).total_seconds()/3600
-        return np.clip(o[RG,TZ],0,120)
+        return np.clip(o[RG,TZ],0,KON)
     def zbior(f): # wszystkie pola dla godziny f
         T=w_('T_2M',f)-273.15;Td=np.minimum(w_('TD_2M',f)-273.15,T);u,v=w_('U_10M',f),w_('V_10M',f);wi=np.hypot(u,v);return T,Td,krok(OP,f-.5),*(w_(q,f).clip(0,100) for q in('CLCL','CLCM','CLCH')),krok(prz,f-.5)*slonce(f-.5),u,v,np.maximum(w_('VMAX_10M',f),wi),w_('CAPE_ML',f).clip(0)
     od_=np.cumsum([0]+[int(MA[q].sum()) for q in REG]);pliki={q:[] for q in REG};KD={n_:[] for n_,_ in KP};KQ={n_:[] for n_,_ in KC}
