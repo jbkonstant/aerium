@@ -24,6 +24,6 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 .th{display:block;height:6px;background:var(--line);border-radius:3px;overflow:hidden}.th i{display:block;height:100%;background:linear-gradient(90deg,var(--aqua),var(--blue));border-radius:3px}
 .t3{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .3s}.t3.on{transition-duration:.08s,.3s}.t3:hover{box-shadow:var(--s2)}.t3>.it{transform:translateZ(34px)}
 [data-v]{animation:in3 .4s ease-out}@keyframes in3{from{opacity:0;transform:translateY(8px)}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.t3{transform:none!important}}
+@media (prefers-reduced-motion:reduce){:not(.stage *),:not(.stage *)::before,:not(.stage *)::after{animation:none!important;transition:none!important}.t3{transform:none!important}}
 @media(max-width:600px){body{font-size:17px}}
 @media(max-width:560px){.tb .tabs a{padding-left:11px;padding-right:11px;font-size:15px}}
