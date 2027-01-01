@@ -1,0 +1,27 @@
+name: Prognoza dla świata
+# Kilka GB do pobrania, więc osobno od strony: strona bierze gotowe pliki z pamięci podręcznej i nigdy na nie nie czeka
+on:
+  workflow_dispatch:
+  schedule: # przebiegi z 0 i 12 UTC; drugie podejście ratuje nieudane pierwsze, a gdy nic nowego nie ma, kończy się od razu
+    - cron: '41 4,8,16,20 * * *'
+permissions:
+  contents: read
+  actions: write
+concurrency: { group: swiat }
+jobs:
+  swiat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/cache/restore@v4
+        with: { path: public/swiat, key: swiat-brak, restore-keys: swiat- }
+      - id: stare
+        run: echo "h=${{ hashFiles('public/swiat/oce/spis.json') }}" >> "$GITHUB_OUTPUT"
+      - run: pip install --break-system-packages eccodes numpy scipy tzdata && python3 narzedzia/swiat.py public/swiat
+      - if: hashFiles('public/swiat/oce/spis.json') != steps.stare.outputs.h
+        uses: actions/cache/save@v4
+        with: { path: public/swiat, key: "swiat-${{ hashFiles('public/swiat/oce/spis.json') }}" }
+      - if: hashFiles('public/swiat/oce/spis.json') != steps.stare.outputs.h
+        run: gh workflow run strona.yml
+        env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}" }

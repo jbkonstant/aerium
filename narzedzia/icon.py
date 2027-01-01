@@ -14,7 +14,12 @@ def nazwa(r,v,f,p=None):return f"{URL}{v}/{f'lvt1/100/lv1/{p*100}/' if p else ''
 def pobierz(u,proby=5):
     for i in range(proby):
         try:
-            with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'aerium.com.pl'}),timeout=60) as o:return o.read()
+            with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'aerium.com.pl'}),timeout=30) as o:
+                b=[];t=time.time()
+                while c:=o.read1(1<<20):
+                    b.append(c)
+                    if time.time()-t>60:raise TimeoutError('za wolno')
+                return b''.join(b)
         except Exception as e:
             if getattr(e,'code',0)==404 or i==proby-1:print('nie pobrano',u.split('/p/')[-1],e);raise
             time.sleep(2*(i+1))

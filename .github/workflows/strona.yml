@@ -29,6 +29,10 @@ jobs:
       - run: pip install --break-system-packages eccodes numpy scipy && python3 narzedzia/icon.py public/icon ${{ steps.pages.outputs.base_url }}/icon/
         continue-on-error: true
         timeout-minutes: 25
+      # pozostałe kontynenty liczy swiat.yml; tu bierzemy ostatni gotowy wynik
+      - uses: actions/cache/restore@v4
+        with: { path: public/swiat, key: swiat-brak, restore-keys: swiat- }
+        continue-on-error: true
       - run: npm run build
         env:
           SITE: ${{ steps.pages.outputs.origin }}

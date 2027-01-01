@@ -1,6 +1,6 @@
 # Prognoza dla pozostałych kontynentów z globalnego modelu ICON (DWD, CC BY 4.0). Ten sam format co icon.py, osobny katalog na region.
 # python3 swiat.py KATALOG; jeśli katalog ma już najnowszy przebieg, nic nie robi. Godziny są miejscowe: każde oczko siatki ma swoją strefę czasową (swiat-strefy.npz).
-import os,sys,json,time,datetime as dt
+import os,sys,json,time,shutil,datetime as dt
 from concurrent.futures import ThreadPoolExecutor
 from zoneinfo import ZoneInfo
 import numpy as np,icon
@@ -45,7 +45,8 @@ def main(wy):
         except Exception as e:print('::warning::brak pola',q,repr(e)[:80]);return None
     P={}
     with ThreadPoolExecutor(12) as e:
-        for (v,f,l),a in zip(pot,e.map(moze,pot)):
+        for nr,((v,f,l),a) in enumerate(zip(pot,e.map(moze,pot))):
+            if nr%200==0:print('pole',nr,'z',len(pot),round(time.time()-t0),'s',flush=True)
             T=P.setdefault((v,l),np.zeros((len(K),N),np.float32));i=f//KROK
             if a is None:
                 if f<KROK*2:raise RuntimeError(f'brak danych {v,f,l}')
@@ -73,7 +74,8 @@ def main(wy):
     def zbior(f): # wszystkie pola dla godziny f
         T=w_('T_2M',f)-273.15;Td=np.minimum(w_('TD_2M',f)-273.15,T);u,v=w_('U_10M',f),w_('V_10M',f);wi=np.hypot(u,v);return T,Td,krok(OP,f-.5),*(w_(q,f).clip(0,100) for q in('CLCL','CLCM','CLCH')),krok(prz,f-.5)*slonce(f-.5),u,v,np.maximum(w_('VMAX_10M',f),wi),w_('CAPE_ML',f).clip(0)
     od_=np.cumsum([0]+[int(MA[q].sum()) for q in REG]);pliki={q:[] for q in REG};KD={n_:[] for n_,_ in KP};KQ={n_:[] for n_,_ in KC}
-    for q in REG:os.makedirs(f'{wy}/{q}',exist_ok=True);[os.remove(f'{wy}/{q}/{x}') for x in os.listdir(f'{wy}/{q}')]
+    cel_=wy;wy+='.nowe';shutil.rmtree(wy,True) # stara prognoza zostaje, dopóki nowa nie jest gotowa w całości
+    for q in REG:os.makedirs(f'{wy}/{q}')
     def siatka(rg,a,puste):
         k=list(REG).index(rg);m=MA[rg];S=np.full((len(a),*m.shape),puste,a.dtype);S[:,m]=a[:,od_[k]:od_[k+1]];return S
     def zapisz(rg,n_,b):open(f'{wy}/{rg}/{n_}','wb').write(icon.gzip.compress(b,9,mtime=0));pliki[rg].append(n_)
@@ -99,5 +101,5 @@ def main(wy):
                 if b[-1].any():zapisz(rg,f'k{j//KN}-{i//KN}.gz',roz16(b));kafle.append(f'{j//KN}-{i//KN}')
         NY,NX=MA[rg].shape;json.dump(dict(wersja=1,przebieg=cel,czas=f'{dt.datetime.now(UTC):%Y-%m-%dT%H:%MZ}',dni=[str(dzien0[rg]+dt.timedelta(days=i)) for i in range(DNI)],godz=GODZ,siatka=[y0,x0,D,D,NY,NX],warstwy=WAR,kafel=[KR,KN],pojedyncze=KP,cisnienia=KC,profile=PROF,strefa=[0]*DNI,strefy=STR,kafle=kafle),open(f'{wy}/{rg}/spis.json','w'),separators=(',',':'))
         b=sum(os.path.getsize(f'{wy}/{rg}/{n_}') for n_ in pliki[rg]);wa=sum(os.path.getsize(f'{wy}/{rg}/{n_}') for n_ in pliki[rg] if n_[0]!='k');suma+=b;print(rg,len(pliki[rg]),'plików',b//1024,'kB, warstwy',wa//1024,'kB',flush=True)
-    print('gotowe',suma//2**20,'MB',round(time.time()-t0),'s')
+    shutil.rmtree(cel_,True);os.rename(wy,cel_);print('gotowe',suma//2**20,'MB',round(time.time()-t0),'s')
 if __name__=='__main__':main(*sys.argv[1:])
