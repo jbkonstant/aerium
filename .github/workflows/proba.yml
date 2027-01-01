@@ -1,6 +1,6 @@
 name: Próba prognozy dla świata
 on: { push: { branches: [pogoda-swiat] } }
-permissions: { contents: read }
+permissions: { contents: write }
 jobs:
   proba:
     runs-on: ubuntu-latest
@@ -8,5 +8,13 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: pip install -q --break-system-packages eccodes numpy scipy tzdata && time python3 narzedzia/swiat.py swiat
-      - uses: actions/upload-artifact@v4
-        with: { name: swiat, path: swiat, retention-days: 1 }
+      - run: |
+          python3 - <<'P'
+          import json,shutil,os
+          for r,(y,x) in dict(apn=(32.69,-103.2),apd=(-22.35,-49.05),afr=(-29.09,26.3),azj=(28.56,77.1)).items():
+              s=json.load(open(f'swiat/{r}/spis.json'));Y,X,D,_,_,_=s['siatka'];k=f'k{int((y-Y)/D/2/10)}-{int((x-X)/D/2/10)}.gz'
+              os.makedirs(f'wyb/{r}')
+              for n in['spis.json',k,*[f'ocena-{d}.gz' for d in range(5)],'T-1.gz','wi-1.gz','z-1.gz']:shutil.copy(f'swiat/{r}/{n}',f'wyb/{r}/{n}')
+          shutil.copytree('swiat/oce','wyb/oce')
+          P
+          cd wyb && git init -q -b proba-dane && git add -A && git -c user.name=Claude -c user.email=noreply@anthropic.com commit -qm "Próbka prognozy do testu, do usunięcia" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" proba-dane

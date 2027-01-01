@@ -19,7 +19,9 @@ def pobierz(u,proby=5):
                 while c:=o.read1(1<<20):
                     b.append(c)
                     if time.time()-t>60:raise TimeoutError('za wolno')
-                return b''.join(b)
+                b=b''.join(b)
+                if len(b)!=int(o.headers.get('Content-Length') or len(b)):raise OSError('urwane pobieranie')
+                return b
         except Exception as e:
             if getattr(e,'code',0)==404 or i==proby-1:print('nie pobrano',u.split('/p/')[-1],e);raise
             time.sleep(2*(i+1))
