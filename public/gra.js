@@ -87,7 +87,7 @@ const dalej=id=>{const m=modul(id),n=TOR[m+1]?.[0],z=TOR.length-1-m;return`<div 
 const POSE={start:[{az:150,el:3,d:20,x:-.6,y:.4,z:0},0,1000],pytania:[{az:92,el:3,d:17,x:-1.2,y:.3,z:0},0,1200],egzamin:[{az:200,el:24,d:4.6,x:1.1,y:.2,z:0},0,1000],poradnik:[{az:205,el:38,d:19,x:-.6,y:.4,z:0},0,1300],akrobacja:[{az:138,el:-34,d:16,x:-.8,y:.3,z:0},0,1500],hangar:[{az:126,el:24,d:12.5,x:-.9,y:.2,z:0},1,1000],dziennik:[{az:168,el:5,d:44,x:0,y:0,z:0},0,2600]};
 const RAIL=[['pytania','Baza pytań'],['egzamin','Egzamin'],['poradnik','Poradnik'],['akrobacja','Akrobacja'],['hangar','Hangar 3D'],['dziennik','Mój profil','postepy']];
 function gate(){const go0=chaps().some(c=>st.l[c]);$('#go').href='#przedmiot-'+(chaps().find(c=>!st.l[c])||chaps()[0]);$('#go').textContent=go0?'Kontynuuj naukę':'Zacznij naukę';
- const n=chaps().length,m=Q.length,f=x=>x%10>1&&x%10<5&&(x%100<12||x%100>14);$('#ile').textContent=LANG=='pl'?`${n} ${f(n)?'rozdziały':'rozdziałów'} i ${fmt(m)} ${f(m)?'pytania':'pytań'} z bazy ULC. Bezpłatnie i bez konta.`:{en:`${n} chapters and ${fmt(m)} questions from the ULC bank. Free, with no account.`,de:`${n} Kapitel und ${fmt(m)} Prüfungsfragen auf Englisch. Kostenlos und ohne Konto.`,es:`${n} capítulos y ${fmt(m)} preguntas de examen en inglés. Gratis y sin cuenta.`}[LANG];
+ const n=chaps().length,m=Q.length,f=x=>x%10>1&&x%10<5&&(x%100<12||x%100>14);$('#ile').textContent=LANG=='pl'?`${n} ${f(n)?'rozdziały':'rozdziałów'} i ${fmt(m)} ${f(m)?'pytania':'pytań'} z bazy ULC. Bezpłatnie i bez konta.`:{en:`${n} chapters and ${fmt(m)} questions from the ULC bank. Free, with no account.`,de:`${n} Kapitel und ${fmt(m)} Prüfungsfragen auf Englisch. Kostenlos und ohne Konto.`,es:`${n} capítulos y ${fmt(m)} preguntas de examen en inglés. Gratis y sin cuenta.`,it:`${n} capitoli e ${fmt(m)} domande d’esame in inglese. Gratis e senza account.`,fr:`${n} chapitres et ${fmt(m)} questions d’examen en anglais. Gratuit et sans compte.`,cs:`${n} kapitol a ${fmt(m)} zkouškových otázek v angličtině. Zdarma a bez účtu.`,hu:`${n} fejezet és ${fmt(m)} vizsgakérdés angolul. Ingyenes, fiók nélkül.`}[LANG];
  $('#szy').innerHTML=RAIL.map(([h,t,i])=>`<li><a href="#${h}" data-g="${h}"><span>${IK[i||h]}</span><b>${t}</b></a></li>`).join('');
  const el=$('#home');if(!skyScene(el,true))return;const wide=el.clientWidth>800;A.labels([]);A.ox=wide?.36:0;A.oy=wide?-.02:-.02;let H=1000;
  const go=g=>{const[v,x,h]=POSE[g];A.view({...v,d:v.d*(wide?1:1.1)}).set({xray:x});H=h};go('start');A.snap();const fly=A.on;A.on=(t,dt,S,G)=>{fly(t,dt,S,G);A.bg.H+=(H-A.bg.H)*Math.min(1,dt*1.6)};
@@ -378,4 +378,36 @@ $('#srcs').innerHTML=SRCLIST.map(s=>`<li><a href="${s[2]}" target="_blank" rel="
 slownik.catch(()=>{}).then(()=>Promise.all(['pytania.json','wyjasnienia.json'].map(f=>fetch(f+WER).then(r=>{if(!r.ok)throw r.status;return r.json()})))).then(([q,e])=>{Q=q;EX=e;for(const x of[...Q,...TASKS]){x.d=secOf(x);byId[x.n]=x}
  const hot=window.claude?.hot;hot?.snapshot?.(()=>({F,X}));const boot=d=>{if(d?.F&&!d.F.done)F=d.F;if(d?.X){X=d.X;tick=setInterval(()=>{if(X&&Date.now()>X.end)examEnd();else if($('#xt')&&X)$('#xt').textContent=left()},500)}route();sync();if(!window.Stage3D)addEventListener('a3d',()=>{if(!F&&!X)route();else if(F)skyScene($('#fs'),false)},{once:true})};hot?.ready?hot.ready(boot):boot(hot?.data)})
  .catch(()=>{$('#home h1+p').textContent='Nie udało się wczytać pytań. Odśwież stronę.'});
+
+/* ---- wyszukiwarka ---- */
+// Wyszukiwarka: lupa w górnym pasku, klawisz / albo Ctrl+K. Spis treści powstaje w przeglądarce przy pierwszym otwarciu, nic nie jest wysyłane
+{const d=$('#sz_'),i=$('input',d),u=$('ul',d),g=s=>mapa.goly(s),WID=8;let S=null,te=0;
+// całego akapitu może nie być w słowniku, wtedy tłumaczymy zdanie po zdaniu
+const tl=s=>{if(LANG=='pl'||!s)return s||'';const t=T(s);return t!=s?t:s.split(/(?<=[.!?:]) /).map(T).join(LANG=='ja'?'':' ')};
+const spis=()=>{const W=[],dod=(h,t,gr,a=[])=>{t=tl(t);const A=a.map(([x,n])=>({x:tl(x),h:n||h}));W.push({h,t,gr:tl(gr),g:g(t),a:A.map(q=>({...q,g:g(q.x)}))})},
+ ak=(h,K)=>[...K.s.flatMap(([n,t],k)=>[[n,h+'-'+(k+1)],[t,h+'-'+(k+1)]]),[K.w],[K.z]],roz=chaps().filter(k=>KU[k]),TX=roz.map(k=>[dz(k).t,KU[k].s.map(q=>q[0]).join(' '),KU[k].s.flat().join(' ')+' '+KU[k].w+' '+KU[k].z]),
+ // rozdział, w którym pojęcie jest tematem: liczą się tytuł, nagłówki i liczba wystąpień
+ gdzie=r=>{const q=new RegExp(r.source,r.flags+'g');let n=0,w;TX.forEach((x,k)=>{const p=x.reduce((c,y,j)=>c+(y.match(q)||[]).length*[9,4,1][j],0);if(p>n){n=p;w=roz[k]}});return w};
+ for(const k of roz)dod('#przedmiot-'+k,dz(k).t,sub(k.split('-')[0]).t,[...ak('#przedmiot-'+k,KU[k]),[dz(k).d]]);
+ for(const p of PORADNIK)dod('#poradnik-'+p[0],p[2],'Poradnik pilota',[...p[4].map((x,k)=>[x]),[p[5]]]);
+ for(const[k,t,o]of AKRO)dod('#akrobacja-'+k,t,'Akrobacja',[[o],...KU['akro-'+k].s.flat().map(x=>[x])]);
+ for(const[,C]of SWIAT)for(const c of C)dod('#przedmiot-prawo-swiat-'+c.k,c.n,'Prawo na świecie',c.r.map(r=>[r[1]]));
+ for(const s of SLO){const k=gdzie(rx(s[0]));if(k)dod('#przedmiot-'+k,s[2],'Słowniczek',[[s[3]]])}
+ for(const[s,[r,o]]of Object.entries(SKR)){const k=gdzie(rx(s));if(k)dod('#przedmiot-'+k,s,'Skrót',[[r+'. '+o]])}
+ HV.forEach((v,k)=>k&&dod('#hangar-'+k,v[0],'Hangar'));
+ for(const[h,t,o]of[['spl','Teoria SPL',''],['pytania','Baza pytań','Pytania ULC'],['egzamin','Egzamin próbny',''],['pogoda','Pogoda','Prognoza termiki'],['lotniska','Lotniska i strefy',''],['hangar','Tunel aerodynamiczny','Hangar'],['poradnik','Poradnik pilota',''],['akrobacja','Akrobacja',''],['zrodla','Źródła i prawa autorskie',''],['regulamin','Regulamin',''],['prywatnosc','Prywatność','']])dod('#'+h,t,'Strona',o?[[o]]:[]);
+ return W};
+// końcówki odmiany nie przeszkadzają: z dłuższych słów porównujemy początek
+const rdzen=w=>LANG=='ja'||w.length<5?w:w.slice(0,w.length>6?-2:-1),poczatek=(s,w)=>LANG=='ja'?s.indexOf(w):s.startsWith(w)?0:Math.max(s.indexOf(' '+w),s.indexOf('('+w),s.indexOf('„'+w),s.indexOf('-'+w));
+const znajdz=q=>{const P=g(q.trim()).split(/\s+/).filter(Boolean).map(rdzen);if(!P.length||P.join('').length<(LANG=='ja'?1:2))return[];const R=[],jest=s=>P.every(w=>poczatek(s,w)>=0);
+ for(const w of S){let p=jest(w.g)?(w.g.startsWith(P[0])?0:1)+w.g.length/200:-1,a=null;for(const x of w.a)if(jest(x.g)){a=x;break}
+  if(p<0){if(!a&&!jest(w.g+' '+w.a.map(x=>x.g).join(' ')))continue;a??=w.a.find(x=>poczatek(x.g,P[0])>=0)||w.a[0];p=a&&jest(a.g)?3:5}else a=null;R.push([p,w,a])}
+ return R.sort((a,b)=>a[0]-b[0]).slice(0,WID).map(([,w,a])=>{let o=(a||w.a[0])?.x||'';if(a){const m=poczatek(a.g,P[0]);if(m>50){const z=o.lastIndexOf(' ',m-30)+1;o='… '+o.slice(z)}}return{h:a?.h||w.h,t:w.t,gr:w.gr,o}})};
+const wyb=n=>{const L=$$('a',u);te=Math.max(0,Math.min(L.length-1,n));L.forEach((a,k)=>a.setAttribute('aria-selected',k==te));const a=L[te];a?i.setAttribute('aria-activedescendant',a.id):i.removeAttribute('aria-activedescendant');a?.scrollIntoView({block:'nearest'})};
+const pokaz=()=>{const q=i.value.trim(),R=S?znajdz(q):[];u.innerHTML=R.map((r,k)=>`<li role="presentation"><a role="option" id="sz${k}" tabindex="-1" href="${r.h}"><b>${esc(r.t)}</b><small>${esc(r.gr)}</small>${r.o?`<span>${esc(r.o)}</span>`:''}</a></li>`).join('');i.setAttribute('aria-expanded',!!R.length);$('[role=status]',d).textContent=q.length>1&&!R.length?T('Nic nie znaleziono.'):'';wyb(0)};
+const otworz=()=>{if(d.open)return;d.showModal();i.select();slownik.catch(()=>{}).then(()=>{S??=spis();pokaz()})};
+$('#lu').onclick=otworz;i.oninput=pokaz;
+i.onkeydown=e=>{const k={ArrowDown:1,ArrowUp:-1}[e.key];if(k){e.preventDefault();wyb(te+k)}if(e.key=='Enter'){e.preventDefault();$$('a',u)[te]?.click()}};
+d.onclick=e=>{const a=e.target.closest('a');if(a||e.target==d||e.target.closest('.kc')){d.close();if(a&&a.hash==location.hash)e.preventDefault()}};
+addEventListener('keydown',e=>{if(e.key=='/'&&!e.target.closest?.('input,textarea,select,[contenteditable]')&&!$('dialog[open]')||(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='k'){e.preventDefault();otworz()}})}
 }
