@@ -1,8 +1,8 @@
 // Ustawienia właściciela strony.
 // Adresy zgłoszeń. Puste pole ukrywa przycisk.
 const ZGLOS={
- klub:'https://github.com/jbkonstant/aerium/issues/new?title=Aeroklub',
- blad:'https://github.com/jbkonstant/aerium/issues/new?title=' // numer pytania dokleja się na końcu
+ klub:'mailto:jkonstantynowicz@wp.pl?subject=Aerium%3A%20aeroklub',
+ blad:'mailto:jkonstantynowicz@wp.pl?subject=Aerium%3A%20b%C5%82%C4%85d' // numer pytania dokleja się na końcu
 };
 
 // Konto, które widzi odnośnik do statystyk. Samych danych pilnuje baza (statystyki.sql).

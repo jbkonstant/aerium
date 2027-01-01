@@ -5,14 +5,14 @@
 .tip3{position:absolute;left:0;top:0;z-index:4;pointer-events:none;white-space:nowrap;background:#0a2038;color:#fff;font-weight:540;padding:6px 15px;border-radius:13px;box-shadow:0 10px 22px -8px #04183a99}
 #home{height:max(560px,calc(100svh - 72px));color:var(--ink)}
 #home{background:linear-gradient(#6ea6e2,#dfe8f0 62%,#eef4fa)}#home::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 50% 76% at 14% 50%,#f7fbffeb,#f7fbffd6 24%,#f4f9ff9e 44%,#f0f6fd52 63%,#edf4fc1c 82%,#edf4fc00)}
-#home .w{position:relative;z-index:2;height:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:30px;pointer-events:none}#home a{pointer-events:auto}
+#home .w{position:relative;z-index:2;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;align-items:center;gap:20px;padding-bottom:26px;pointer-events:none}#home a{pointer-events:auto}
 #home .b{background:var(--blue);box-shadow:none}#home .b:hover{background:var(--bedge)}
 #home h1+p{margin:18px 0 30px;font-size:20px;max-width:32ch}
-#szy{list-style:none;margin:0;padding:0;display:grid;gap:14px;justify-items:end}
-#szy a{display:flex;flex-direction:row-reverse;align-items:center;height:64px;color:var(--ink);text-decoration:none;font-weight:560;border-radius:22px;background:#ffffffe6;box-shadow:var(--s1);transition:box-shadow .25s,background .25s}#szy a>span{display:grid;place-items:center;width:64px;height:64px;flex:none}
-#szy b{font-weight:560;white-space:nowrap;max-width:0;opacity:0;overflow:hidden;transition:max-width .35s cubic-bezier(.2,.7,.2,1),opacity .2s,padding .35s}#szy a:hover,#szy a:focus-visible{background:#fff;box-shadow:var(--s2)}#szy a:hover b,#szy a:focus-visible b{max-width:210px;opacity:1;padding-left:22px}
-@media(hover:none){#szy b{max-width:210px;opacity:1;padding-left:22px}}
-@media(max-width:800px){#home{height:auto;min-height:calc(100svh - 120px)}#home::before{background:linear-gradient(#f7fbfff2,#f7fbffb0 34%,transparent 47%)}#home .w{grid-template-columns:1fr;align-content:space-between;padding-block:28px 24px;min-height:inherit;gap:210px}#home h1+p{font-size:18px;margin:12px 0 20px}#szy{grid-template-columns:1fr 1fr;justify-items:stretch;gap:10px}#szy a{flex-direction:row;height:58px}#szy a>span{width:46px}#szy b{font-size:16px;line-height:1.2;white-space:normal;max-width:none;opacity:1;padding:0!important}}
+/* rząd pod szybowcem: podpisy są stale widoczne i nic nie zasłaniają */#szy{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+#szy a{display:flex;align-items:center;height:64px;padding-right:12px;color:var(--ink);text-decoration:none;font-weight:560;border-radius:22px;background:#ffffffe6;box-shadow:var(--s1);transition:box-shadow .25s,background .25s}#szy a>span{display:grid;place-items:center;width:58px;height:64px;flex:none}
+#szy b{font-size:16px;font-weight:560;line-height:1.15;min-width:0}#szy a:hover,#szy a:focus-visible{background:#fff;box-shadow:var(--s2)}
+@media(min-width:801px) and (max-width:1040px){#home{height:max(560px,calc(100svh - 126px))}}@media(min-width:801px) and (max-width:1180px){#szy{gap:8px}#szy a{flex-direction:column;justify-content:center;height:84px;padding:0 4px;gap:2px;text-align:center}#szy a>span{width:auto;height:38px}#szy b{font-size:16px}}
+@media(max-width:800px){#home{height:auto;min-height:calc(100svh - 120px)}#home::before{background:linear-gradient(#f7fbfff2,#f7fbffb0 34%,transparent 47%)}#home .w{grid-template-columns:1fr;align-content:space-between;grid-template-rows:none;padding-block:28px 24px;min-height:inherit;gap:210px}#home h1+p{font-size:18px;margin:12px 0 20px}#szy{grid-template-columns:1fr 1fr;gap:10px}#szy a{height:58px;padding-right:8px}#szy a>span{width:46px}#szy b{font-size:16px;line-height:1.2}}
 </style>
 <div data-v="start"><section class="sky" id="home"><div class="sc"></div><div class="w"><div><h1>Zrozum,<br>dlaczego latasz</h1><p id="ile">Teoria szybowcowa. Bezpłatnie i bez konta.</p><a class="b" id="go" href="#spl">Zacznij naukę</a></div>
 <ul id="szy"></ul></div></section></div>
