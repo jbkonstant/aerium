@@ -78,7 +78,7 @@ const JK=(()=>{const cx=-.105,cy=.09,Rr=Math.hypot(1-cx,cy),beta=Math.asin(cy/Rr
 
 const PART=[['Dźwigar','dzwigar',[-.45,.32,-3.2],{az:58,el:34,d:9,x:-.5,y:.2,z:-1},'Dwuteowa belka z węglowymi pasami. Pasy przenoszą zginanie, a cienki środnik ścinanie. To najważniejszy element skrzydła.'],
 ['Żebra','zebra',[-.4,.35,-4.2],{az:70,el:40,d:8,x:-.5,y:.3,z:-3},'Utrzymują kształt profilu i wprowadzają siły od hamulców, klap i lotek. W kompozytowym skrzydle jest ich niewiele, bo pokrycie samo jest sztywne.'],
-['Okucia i sworznie','sworznie',[-.28,.3,0],{az:120,el:44,d:3.4,x:-.4,y:.2,z:0},'Końce dźwigarów zachodzą na siebie w kadłubie i spinają je dwa sworznie. Ich zabezpieczenie sprawdza się przed każdym lotem.'],
+['Okucia i sworznie','sworznie',[-.28,.3,0],{az:120,el:44,d:3.4,x:-.4,y:.2,z:0},'Końce dźwigarów zachodzą na siebie w kadłubie i łączy je jeden lub dwa sworznie, zależnie od typu. Ich zabezpieczenie sprawdza się przed każdym lotem.'],
 ['Wręgi i podłużnice','wregi',[-2.4,.1,0],{az:130,el:20,d:6,x:-2.6,y:.1,z:0},'Wręgi trzymają przekrój kadłuba, a podłużnice i pokrycie niosą obciążenia wzdłużne. Tak pracuje konstrukcja półskorupowa.'],
 ['Pokrycie','kadlub',[-3,.2,0],{az:40,el:14,d:13,x:-1.4,y:.2,z:0},'Przekładkowy laminat: dwie cienkie warstwy włókien i lekka pianka. Nadaje kształt i niesie skręcanie.'],
 ['Balast wodny','balast',[-.1,.32,-3],{az:62,el:36,d:9,x:-.2,y:.2,z:-2},'Woda przed dźwigarem zwiększa masę, więc szybowiec leci szybciej na tym samym kącie. Zbiornik musi się odpowietrzać i opróżnia się go przed lądowaniem.'],
