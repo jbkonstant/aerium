@@ -2,7 +2,7 @@
 if (KONTO.url && KONTO.klucz) {
   const { createClient } = await import('@supabase/supabase-js');
   const sb = createClient(KONTO.url, KONTO.klucz, { auth: { flowType: 'pkce' } }); // PKCE wraca przez ?code=, więc nie psuje tras po #
-  const adres = location.origin + location.pathname;
+  const adres = location.origin + (KOR ?? location.pathname);
   const ok = ({ data, error }) => { if (error) throw error; return data; };
   const konto = {
     user: null,
@@ -19,14 +19,14 @@ if (KONTO.url && KONTO.klucz) {
   // Licznik odwiedzin: wysyła tylko nazwę otwartej strony, bez żadnego identyfikatora (zasady w statystyki.sql)
   let ost;
   const licz = () => {
-    const [v, ...r] = location.hash.slice(1).split('-');
+    const [v, ...r] = teraz().split('-');
     const p = v == 'lista' ? 'spl' : /^[a-z]+$/.test(v) && document.querySelector(`[data-v="${v}"]`) ? [v, ...(/^(lot|hangar)$/.test(v) ? [] : r.slice(0, 2))].join('-') : 'start';
     if (p == ost || p == 'statystyki' || navigator.webdriver) return;
     ost = p;
     sb.rpc('licz', { p }).then(() => {}, () => {});
   };
   licz();
-  addEventListener('hashchange', licz);
+  addEventListener('trasa', licz);
   let id = null;
   const zglos = detail => dispatchEvent(new CustomEvent('konto', { detail }));
   zglos();

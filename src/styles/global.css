@@ -27,3 +27,5 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 @media (prefers-reduced-motion:reduce){:not(.stage *),:not(.stage *)::before,:not(.stage *)::after{animation:none!important;transition:none!important}.t3{transform:none!important}}
 @media(max-width:600px){body{font-size:17px}}
 @media(max-width:560px){.tb .tabs a{padding-left:11px;padding-right:11px;font-size:15px}}
+
+.czeka :is(#pm,#pd,#ak,#py,#xq,#cn){visibility:hidden}

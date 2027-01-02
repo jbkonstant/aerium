@@ -1,0 +1,35 @@
+name: Archiwum
+on:
+  workflow_dispatch:
+    inputs:
+      proba: { description: 'Tylko próba, bez zapisu', type: boolean, default: true }
+  schedule: # godziny UTC; kolejne próby kończą się od razu, gdy dzień jest już zapisany
+    - cron: '47 5-8 * * *'
+    - cron: '47 9 * * *'
+permissions: { contents: write, issues: write }
+concurrency: { group: archiwum, cancel-in-progress: false } # osobna kolejka: wdrożenie strony nie przerywa zapisu, a zapis wdrożenia
+env: { GH_TOKEN: "${{ github.token }}" }
+jobs:
+  zapis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5 # dane leżą na osobnej gałęzi i nigdy nie trafiają do main
+        with: { ref: archiwum, path: arch }
+      - run: python3 ../narzedzia/archiwum.py ${{ inputs.proba && 'proba' || '' }}
+        working-directory: arch
+        env: { OSTATNIA: "${{ github.event.schedule == '47 9 * * *' && '1' || '0' }}" }
+      - name: Zapis
+        if: ${{ !inputs.proba }}
+        working-directory: arch
+        run: |
+          git add dni 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          # wolno tylko dodawać: zmiana albo usunięcie zapisanego dnia przerywa zapis
+          test -z "$(git diff --cached --name-only --diff-filter=a)"
+          git -c user.name=aerium-archiwum -c user.email=noreply@github.com commit -qm "Prognoza $(date -u +%F)"
+          git push
+      - name: Powiadomienie o błędzie
+        if: failure()
+        run: gh issue create -R "$GITHUB_REPOSITORY" --assignee "$GITHUB_REPOSITORY_OWNER" --title "Archiwum nie zapisało się $(date -u +%F)" --body "Szczegóły, $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. Strona aerium.com.pl działa niezależnie od tego błędu."
