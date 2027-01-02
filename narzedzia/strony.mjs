@@ -21,14 +21,14 @@ import { mkdirSync } from 'node:fs';
 import vm from 'node:vm';
 const KOR = html.match(/<base href="([^"]+)"/)[1], SITE = (process.env.SITE || 'https://aerium.com.pl').replace(/^http:\/\/(?!localhost)/, 'https://').replace(/\/$/, '');
 const ctx = vm.createContext({ console });
-vm.runInContext("const LANG='pl',LC='pl-PL',[NIZ,WYZ]='NW';let TT=s=>s;const T=s=>TT(s);" + ['adresy', 'skroty', 'dane', 'lekcje', 'kurs', 'poradnik', 'akro', 'prawo'].map(f => cz(`${D}/${f}.js`, 'utf8')).join('\n;') + '\n;globalThis.W={JSTR,jez:f=>{TT=f},naAdres,stronaOpis,SUBS,TOR,DZ,KU,L,BRIEF,PORADNIK,ETAPY,LACZ,AKRO,SWIAT}', ctx);
+vm.runInContext("const LANG='pl',LC='pl-PL',[NIZ,WYZ]='NW';let TT=s=>s;const T=s=>TT(s);" + ['adresy', 'skroty', 'dane', 'lekcje', 'kurs', 'poradnik', 'akro', 'prawo'].map(f => cz(`${D}/${f}.js`, 'utf8')).join('\n;') + '\n;globalThis.W={TEORIA,WYL,JSTR,jez:f=>{TT=f},naAdres,stronaOpis,SUBS,TOR,DZ,KU,L,BRIEF,PORADNIK,ETAPY,LACZ,AKRO,SWIAT}', ctx);
 const W = ctx.W, adr = id => W.naAdres(id, KOR), e = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const a = (id, t) => `<a href="${adr(id)}">${t}</a>`, sub = id => W.SUBS.find(s => s.id == id), roz = id => W.DZ[id].map(d => id + '-' + d.id).filter(k => W.L[k]), dz = k => W.DZ[k.split('-')[0]].find(d => d.id == k.split('-')[1]);
 const ROZ = W.TOR.flatMap(t => roz(t[0])), BETA = '<p class="uw">Wersja beta. Treści czekają na sprawdzenie przez instruktora.</p>';
 const akap = (h, t) => `<section class="ak"><div>${h ? `<h2>${h}</h2>` : ''}<p>${t}</p></div></section>`, lista = L => `<ol class="tr">${L.map(x => `<li>${x}</li>`).join('')}</ol>`;
 const czytaj = K => `<article id="czyt">${K.s.map(([h, t]) => akap(h, t)).join('')}<div class="zap"><b>Zapamiętaj</b><p>${K.z}</p></div></article>`;
 const obok = (K, L, n, p) => `<div class="roz">${czytaj(K)}<aside><h3>${n}</h3>${lista(L)}</aside></div><nav class="dk">${p.filter(Boolean).join('')}</nav>`;
-W.pl = id => W.stronaOpis(id)[1]; // przed wyborem języka, czyli po polsku
+W.pl = (id, t) => t ? W.stronaOpis(id)[0][0] : W.stronaOpis(id)[1]; // przed wyborem języka, czyli po polsku
 const S = {}; // trasa: [dział, gdzie wstawić, treść]
 S.start = ['start', 'szy', ['spl|Teoria SPL', 'pytania|Baza pytań', 'egzamin|Egzamin', 'poradnik|Poradnik', 'akrobacja|Akrobacja', 'hangar|Hangar 3D'].map(x => x.split('|')).map(([h, t]) => `<li>${a(h, `<b>${t}</b>`)}</li>`).join('')];
 S.spl = ['spl', 'subs', W.TOR.map(([m, x], i) => `<li><div class="pl"><small>Moduł ${i + 1}</small><h2>${a('przedmiot-' + m, sub(m).t)}</h2><p>${x}</p>${lista(roz(m).map(k => a('przedmiot-' + k, dz(k).t)))}</div></li>`).join('')];
@@ -48,6 +48,7 @@ for (const f of W.AKRO) { const K = W.KU['akro-' + f[0]]; S['akrobacja-' + f[0]]
 S.pytania = ['pytania', 'py', `<h1>Baza pytań</h1><p>Pytania ULC z wyjaśnieniami. Wybierz przedmiot.</p>${lista(W.TOR.map(([m]) => a('pytania-' + m, sub(m).t)))}`];
 S.egzamin = ['egzamin', 'xq', `<h1>Egzamin próbny</h1><p>${W.pl('egzamin')}</p><ul>${W.SUBS.map(s => `<li><b>${s.t}</b>, <span>${s.xn} pytań, ${s.xm} minut</span></li>`).join('')}</ul>`];
 S.cennik = ['cennik', 'cn', `<h1>Dostęp do Aerium</h1><p>${W.pl('cennik')}</p>`];
+if (!W.TEORIA) { for (const k in S) if (W.WYL(k)) S[k] = ['przerwa', 'prz', W.pl(k, 1)]; for (const k in S) if (S[k][2]) S[k][2] = S[k][2].replace(/<li><a [^>]*><b>(Teoria SPL|Poradnik)<\/b><\/a><\/li>/g, '').replace(/<p><span>Teoria SPL<\/span>: .*?<\/p>/g, ''); } // lekcje wyłączone: pod ich adresami krótka informacja, poza wyszukiwarkami
 for (const v of ['hangar', 'pogoda', 'lotniska', 'zrodla', 'prywatnosc', 'regulamin', 'lot', 'dziennik', 'statystyki', 'brak']) S[v] = [v];
 
 // Każda strona ma w treści tylko swój dział; pozostałe czekają w <template> i wracają na miejsce w adresy.js
@@ -67,7 +68,7 @@ const tlumacz = l => {
 for (const l of ['pl', ...W.JSTR]) {
 const { T, H, brak } = tlumacz(l); W.jez(T); const PRE = l == 'pl' ? '' : l + '/', gdzie_ = id => W.naAdres(id, KOR + PRE), loc = s => l == 'pl' ? s : H(s).replace(/href="([^"]*)"/g, (m, u) => u.startsWith(KOR) && ADRESY.has(u) ? `href="${KOR + PRE + u.slice(KOR.length)}"` : m);
 for (const [id, [v, gdzie, tresc]] of Object.entries(S)) {
-  const [t, opis] = W.stronaOpis(id), tyt = t.length ? [...t.map(T), 'Aerium'].join(' | ') : T('Aerium: nauka teorii lotniczej'), op = opis, url = SITE + gdzie_(id), ukryta = /^(lot|dziennik|statystyki|brak|egzamin-)/.test(id);
+  const [t, opis] = W.stronaOpis(id), tyt = t.length ? [...t.map(T), 'Aerium'].join(' | ') : T('Aerium: nauka teorii lotniczej'), op = opis, url = SITE + gdzie_(id), ukryta = /^(lot|dziennik|statystyki|brak|egzamin-)/.test(id) || v == 'przerwa';
   let g = pocz.replace('<html lang="pl"', `<html lang="${l}"`).replace(/<title>[^<]*<\/title>/, () => `<title>${e(tyt)}</title>`).replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*/g, (_, x) => x + e(op)).replace(/(<meta property="og:title" content=")[^"]*/, (_, x) => x + e(tyt));
   if (v != 'start') g = g.replace(/<link rel="preload" as="image"[^>]*>\s*/g, ''); // zdjęcie strony głównej tylko na niej
   g = jeden(g, '</head>', `${ukryta ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}"><meta property="og:url" content="${url}">${['pl', ...W.JSTR].map(k => `<link rel="alternate" hreflang="${k}" href="${SITE}${W.naAdres(id, KOR + (k == 'pl' ? '' : k + '/'))}">`).join('')}<link rel="alternate" hreflang="x-default" href="${SITE}${adr(id)}">`}</head>`);
