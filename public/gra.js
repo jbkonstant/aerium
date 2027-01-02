@@ -36,9 +36,8 @@ let A=null,B=null,pv=0;const mk3=(el,o)=>{if(!window.Stage3D){window.chce3D=tera
 const sceneB=()=>B??=mk3(document.createElement('div'),{});
 const inView=e=>{if(!e.isConnected||!e.offsetParent)return false;const r=e.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight};
 const loop=n=>{requestAnimationFrame(loop);if(n-pv<14)return;const dt=Math.min((n-pv)/1000,.05);pv=n;for(const s of[A,B])if(s?.ok&&inView(s.el))s.frame(dt)};requestAnimationFrame(loop);
-const TEL=Math.min(screen.width,screen.height)<700; // telefon: na stronie głównej obraz zamiast modelu 3D
-const WOLNE=(c=>!!c&&(c.saveData||/2g|3g/.test(c.effectiveType)||c.downlink<3))(navigator.connection); // słabe łącze: tak samo
-function skyScene(el,hero){const box=$('.sc',el);if(hero&&(TEL||WOLNE&&!window.Stage3D)){el.classList.add('no3');return null}if(!A){A=mk3(box,{drag:false});if(!A){el.classList.add('no3');return null}A.sky({v:calm?0:55})}
+const TEL=Math.min(screen.width,screen.height)<700; // telefon: na stronie głównej zdjęcie tej samej sceny zamiast modelu 3D
+function skyScene(el,hero){const box=$('.sc',el);if(hero&&TEL){el.classList.add('no3');return null}if(!A){A=mk3(box,{drag:false});if(!A){el.classList.add('no3');return null}A.sky({v:calm?0:55})}
  A.mount(box);if(!A.ok){/* do pierwszej klatki zostaje obraz */el.classList.add('no3');const a=A;a.ready?.then(()=>{if(!a.ok)return;el.classList.remove('no3');if(!calm)a.dom.animate([{opacity:0},{opacity:1}],700)})}else el.classList.remove('no3');A.on=null;A.labels([]);const[t,h]=skyAt(0);hero?A.tint('#1c70d6','#dbe7ee',.96):A.tint(t,h,.96);A.zorza?.(hero);A.set({xray:0,gear:0,brake:0,flap:0,canopy:0,elev:0,rud:0,yaw:0,ail:0,roll:0,pitch:0,flex:.6});
  if(hero){const wide=el.clientWidth>860;A.bg.H=900+Math.min(st.m,20000)*.45;A.ox=wide?.34:.1;A.oy=wide?-.02:.52;A.view({az:152,el:5,d:wide?19:20,x:-.6,y:.4,z:0});
   let px=0,py=0,on=0;el.onpointermove=e=>{const r=el.getBoundingClientRect();px=(e.clientX-r.left)/r.width*2-1;py=(e.clientY-r.top)/r.height*2-1;on=1};el.onpointerleave=()=>{on=0};
