@@ -13,7 +13,7 @@ const obraz = Astro.site && new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/'
 <meta name="description" content="Interaktywna nauka teorii lotniczej po polsku: teoria SPL z symulatorami, hangar 3D, pytania ULC z wyjaśnieniami i egzamin próbny.">
 <meta property="og:title" content="Aerium: nauka teorii lotniczej"><meta property="og:description" content="Interaktywna nauka teorii lotniczej po polsku: teoria SPL z symulatorami, hangar 3D, pytania ULC z wyjaśnieniami i egzamin próbny."><meta property="og:type" content="website">
 {obraz && <meta property="og:image" content={obraz.href}>}
-{/* tylko pobiera wcześniej to, co i tak jest potrzebne */}<link rel="preload" as="image" href="start-tel.webp" media="(max-width:800px)" fetchpriority="high">
+{/* tylko pobiera wcześniej to, co i tak jest potrzebne */}<link rel="preload" as="image" href="start-telefon.webp" media="(max-width:800px)" fetchpriority="high">
 <link rel="preload" as="image" href="start-kom.webp" media="(min-width:801px)" fetchpriority="high">
 <link rel="preload" as="fetch" crossorigin fetchpriority="low" href="pytania.json?v=817acc42">
 <link rel="icon" href="ikona.svg?v=2" type="image/svg+xml">
