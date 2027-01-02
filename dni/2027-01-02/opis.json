@@ -1,0 +1,29 @@
+{
+ "przebieg": "2027-01-02T00Z",
+ "policzono": "2027-01-02T03:15Z",
+ "zapisano": "2027-01-02T06:21Z",
+ "commit": "5205b1004db5c9ac8b4a0d6809d0f51c5fa618fc",
+ "kod": "https://github.com/jbkonstant/aerium",
+ "zrodlo": "Deutscher Wetterdienst (DWD), model ICON-EU, https://opendata.dwd.de",
+ "licencja": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
+ "zmiany": "Aerium wybrało pola, uśredniło je do własnej siatki i zaokrągliło.",
+ "sha256": {
+  "spis.json": "0a40173ae720d2586dde654868cdd39b9679f6fd7be36cb82726baecbb182677",
+  "k5-6.gz": "c4d665870914e7ed17c9a8e19a8d1320f6a7800b7f677aaaba40453f96f233cd",
+  "k5-7.gz": "245df2e44b0dfe701034b847c39cfa2ab4b99f87f526a8f27ccdd8d3db9119ab",
+  "k5-8.gz": "c647c4b4a476b10edea7914975b63c7f51a262cd5d313c65c6a29bc188733d12",
+  "k5-9.gz": "fc22ab6fe4f9795b5f3fb0de5e0172edf7651ef80970543ff26d39781ebafc38",
+  "k6-6.gz": "fcd23ab5e40b5117084bfa956312870aff03394a44a0d163814cf13e55ba37ce",
+  "k6-7.gz": "9f41dd324d937df33f060461fa0bdfaac66de57417f1bb2008cf3597651ba253",
+  "k6-8.gz": "d527e34ccc8f461c1f4bbcc0d4b37f2cb45447593445b8dd8f538b40a797d5ca",
+  "k6-9.gz": "841fac265af087d453fc576b3174d4072d7d236c884cd14333db93a8d02be3b9",
+  "k7-6.gz": "1d466218a2c6aa4dca9a0d0783cf921684799f3ad63dfa7e8d19b7f5a03b6b9b",
+  "k7-7.gz": "9c2071368e29ff42fb7cb81aa2a47a0a9697c18812c473f74cac296072f8f9ba",
+  "k7-8.gz": "2bc948e430fde6e272f2a8c616b0c80691c35d1161a59a054107823322b0b707",
+  "k7-9.gz": "4f25b86836e095da7bf2854d58c9c8e293e26bfe388320622cd6cbe31490d556",
+  "k8-6.gz": "15980c9b17c71c7485290c22301a73ede81940489f8c12405ea376f16f8da531",
+  "k8-7.gz": "737916bb402dd1d4ec9f33eaf56cc2213f90b3763ddcff4059e26a59fbebd382",
+  "k8-8.gz": "94a40beb70bd4e3a896a4f787bdb27d5274e9e79de221dea092db3bdef6a12ef",
+  "k8-9.gz": "d04a945c73c5a6c46fb01d70eb624956243302720b3c3031516d50dfff04311e"
+ }
+}
