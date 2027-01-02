@@ -2,6 +2,6 @@
   "name": "aerium",
   "type": "module",
   "private": true,
-  "scripts": { "dev": "astro dev", "build": "astro build", "preview": "astro preview" },
+  "scripts": { "dev": "astro dev", "build": "astro build && node narzedzia/strony.mjs", "preview": "astro preview" },
   "dependencies": { "@fontsource-variable/saira": "^5.0.0", "@supabase/supabase-js": "^2.0.0", "astro": "^7.0.0", "three": "0.170.0" }
 }
